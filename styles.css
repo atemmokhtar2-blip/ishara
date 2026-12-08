@@ -301,6 +301,49 @@ h1{margin:0;font-weight:400}
 .foot__note{font-size:10px;letter-spacing:.14em;color:var(--bone-34)}
 .foot .btn-ghost{padding:12px 2px}
 
+
+/* ---------- intro: البورتريه بيرسم نفسه ---------- */
+.intro{
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,#120b12 0%,#07060A 62%,#050408 100%);
+  transition:opacity .48s var(--ease);contain:strict;overflow:hidden;
+}
+.intro.is-out{opacity:0;pointer-events:none}
+.intro__stage{display:grid;justify-items:center;gap:10px;transform:translateZ(0)}
+.intro__art{width:min(72vw,300px);height:auto;display:block;overflow:visible}
+.intro__art .s{
+  fill:none;stroke:var(--bone);stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+  animation:introDraw var(--dur,600ms) cubic-bezier(.25,.7,.3,1) forwards;
+  animation-delay:var(--d,0ms);
+}
+.intro__art .ember{stroke:var(--ember)}
+.intro__art .dim{stroke:rgba(243,237,228,.4)}
+.intro__art .wash{stroke:none;fill:url(#introHair);opacity:0;animation:introFill .9s ease forwards;animation-delay:2500ms}
+.intro__art .irisFill{stroke:none;fill:var(--ember);opacity:0;animation:introFill .7s ease forwards;animation-delay:2400ms}
+.intro__rule{
+  width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--ember),transparent);
+  opacity:0;animation:introFill .6s ease forwards;animation-delay:3050ms;
+}
+.intro__title{
+  font-family:var(--display);font-size:27px;letter-spacing:.24em;color:var(--bone);
+  opacity:0;transform:translate3d(0,7px,0);
+  animation:introTitle .7s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:2900ms;
+}
+@keyframes introDraw{to{stroke-dashoffset:0}}
+@keyframes introFill{to{opacity:1}}
+@keyframes introTitle{to{opacity:1;transform:none}}
+.intro.is-short .intro__art{display:none}
+.intro.is-short .intro__title{animation-delay:120ms}
+.intro.is-short .intro__rule{animation-delay:240ms}
+@media (prefers-reduced-motion:reduce){
+  .intro__art .s,.intro__art .wash,.intro__art .irisFill,.intro__title,.intro__rule{
+    animation-duration:1ms !important;animation-delay:0ms !important;
+  }
+  .intro__art .s{stroke-dashoffset:0}
+}
+.foot[hidden]{display:none}
+
 /* ---------- now playing ---------- */
 .topbar--now{gap:6px}
 .now__source{

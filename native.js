@@ -195,20 +195,21 @@
   });
 
   /* تسلسل الاختبار على المحاكي: المكتبة، بعدين بحث، بعدين تشغيل */
-  function measureFps() {
+  function measureFps(label) {
     var frames = 0;
     var start = performance.now();
     function tick(now) {
       frames++;
       if (now - start < 3000) { requestAnimationFrame(tick); return; }
       var fps = frames / ((now - start) / 1000);
-      console.log('ISHARA_FPS ' + fps.toFixed(1));
+      console.log((label || 'ISHARA_FPS') + ' ' + fps.toFixed(1));
     }
     requestAnimationFrame(tick);
   }
 
   global.__isharaAutotest = function () {
     function run() {
+      measureFps('ISHARA_INTRO_FPS');
       var lib = global.__ishara;
       var list = (lib && lib.tracks) || [];
       console.log('ISHARA_LIBRARY_COUNT ' + list.length);

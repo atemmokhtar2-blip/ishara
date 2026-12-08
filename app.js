@@ -32,6 +32,7 @@
     repeat: $('#repeatBtn'),
     toast: $('#toast'),
     install: $('#installBtn'),
+    foot: $('#foot'),
     fileInput: $('#fileInput'),
     mini: $('#miniPlayer'),
     miniOpen: $('#miniOpen'),
@@ -346,7 +347,6 @@
     step();
   }
 
-  $('#importBtn').addEventListener('click', function () { el.fileInput.click(); });
   $('#emptyImport').addEventListener('click', function () { el.fileInput.click(); });
   el.fileInput.addEventListener('change', function () {
     importFiles(el.fileInput.files);
@@ -576,6 +576,7 @@
 
   /* زر الرجوع في أندرويد: يقفل اللي مفتوح فوق، وبعدين يخرج من التطبيق من الجذر بس */
   window.__isharaBack = function () {
+    if (introOpen()) { endIntro(); return true; }
     if (el.now.classList.contains('is-open')) { closeNow(); return true; }
     if (window.__isharaSheetClose && window.__isharaSheetClose()) return true;
     if (el.ask.value) { el.ask.value = ''; onAsk(); return true; }
@@ -706,11 +707,36 @@
     } catch (e) { /* تجاهل */ }
   }
 
+  /* ---------------- intro ---------------- */
+  var introEl = document.getElementById('intro');
+  var introOver = false;
+  function endIntro() {
+    if (!introEl || introOver) return;
+    introOver = true;
+    introEl.classList.add('is-out');
+    try { localStorage.setItem('isharaIntroSeen', '1'); } catch (e) {}
+    setTimeout(function () {
+      if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl);
+      introEl = null;
+      console.log('ISHARA_INTRO_END');
+    }, 520);
+  }
+  function introOpen() { return !!introEl && !introOver; }
+  if (introEl) {
+    var introSeen = false;
+    try { introSeen = localStorage.getItem('isharaIntroSeen') === '1'; } catch (e) {}
+    if (introSeen) introEl.classList.add('is-short');
+    console.log('ISHARA_INTRO ' + (introSeen ? 'short' : 'full'));
+    setTimeout(endIntro, introSeen ? 1150 : 4050);
+    introEl.addEventListener('pointerdown', endIntro);
+  }
+
   /* ---------------- install + offline ---------------- */
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
     el.install.hidden = false;
+    if (el.foot) el.foot.hidden = false;
   });
   el.install.addEventListener('click', function () {
     if (!deferredPrompt) return;
@@ -718,10 +744,12 @@
     deferredPrompt.userChoice.then(function () {
       deferredPrompt = null;
       el.install.hidden = true;
+      if (el.foot) el.foot.hidden = true;
     });
   });
   window.addEventListener('appinstalled', function () {
     el.install.hidden = true;
+    if (el.foot) el.foot.hidden = true;
     toast('إشارة بقت على الشاشة');
   });
 
