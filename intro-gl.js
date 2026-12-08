@@ -13,7 +13,7 @@
   if (!gl) { host.classList.add('intro--nogpu'); return; }
 
   var DUR = seen ? 1100 : 3600;
-  var N = seen ? 600 : 1100;
+  var N = seen ? 500 : 800;
 
   var src = document.getElementById('introShape');
   var targets = [];
@@ -94,7 +94,7 @@
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
   gl.clearColor(0, 0, 0, 0);
 
-  var DPR = Math.min(window.devicePixelRatio || 1, 1.25);
+  var DPR = Math.min(window.devicePixelRatio || 1, 1);
   var t0 = performance.now(), raf = 0, stopped = false;
   function stop() { stopped = true; if (raf) cancelAnimationFrame(raf); raf = 0; }
   function frame(now) {
