@@ -20,7 +20,7 @@
 
 <div id="intro" class="intro" aria-hidden="true">
   <div class="intro__stage">
-    <svg class="intro__art" viewBox="0 0 360 480" role="img" aria-label="إشارة">
+    <svg id="introShape" class="intro__art" viewBox="0 0 360 480" role="img" aria-label="إشارة">
       <defs>
         <radialGradient id="gGlow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#E23A2F" stop-opacity=".30"/><stop offset=".55" stop-color="#8E1E2A" stop-opacity=".12"/><stop offset="1" stop-color="#E23A2F" stop-opacity="0"/></radialGradient>
         <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08050A"/><stop offset=".55" stop-color="#2A0E16"/><stop offset="1" stop-color="#7A1A20"/></linearGradient>
@@ -97,6 +97,7 @@
   el.addEventListener('pointerdown', out);
 })();
 </script>
+<script src="intro-gl.js" defer></script>
 <div class="aura" aria-hidden="true"></div>
 
 <section id="library" class="screen screen--library">

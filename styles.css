@@ -310,6 +310,7 @@ h1{margin:0;font-weight:400}
 }
 .intro.is-out{opacity:0;pointer-events:none}
 .intro__stage{display:grid;justify-items:center;gap:10px;transform:translateZ(0)}
+.intro__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .intro__art{width:min(86vw,380px);height:auto;display:block;overflow:visible}
 .intro__art .frm{
   opacity:0;transform:translate3d(0,10px,0) scale(.94);
