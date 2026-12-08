@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  apk:
+  build:
     name: Build debug APK
     runs-on: ubuntu-latest
     steps:
@@ -58,20 +58,113 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk ishara-debug.apk
           ls -l ishara-debug.apk
 
-      - name: Publish APK to GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG=v1.0.0
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --notes "Debug-signed Android build of the Ishara offline music player. Built from commit $GITHUB_SHA on $GITHUB_REF_NAME."
-          else
-            gh release create "$TAG" --title "إشارة 1.0.0 (debug APK)" --notes "Debug-signed Android build of the Ishara offline music player. Built from commit $GITHUB_SHA on $GITHUB_REF_NAME."
-          fi
-          gh release upload "$TAG" ishara-debug.apk --clobber
-
-      - name: Upload APK as workflow artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ishara-debug-apk
           path: ishara-debug.apk
+
+  test:
+    name: Install and run on emulator
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ishara-debug-apk
+
+      - name: Generate test audio
+        run: |
+          python3 - <<'PY'
+          import wave, struct, math
+          for i, freq in enumerate([440, 660], start=1):
+              with wave.open(f'test-tone-{i}.wav', 'w') as w:
+                  w.setnchannels(1)
+                  w.setsampwidth(2)
+                  w.setframerate(44100)
+                  w.writeframes(b''.join(
+                      struct.pack('<h', int(18000 * math.sin(2 * math.pi * freq * t / 44100)))
+                      for t in range(44100 * 4)
+                  ))
+          PY
+          ls -l test-tone-*.wav
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run emulator test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-boot-timeout: 900
+          script: |
+            set -e
+            adb push test-tone-1.wav /sdcard/Music/test-tone-1.wav
+            adb push test-tone-2.wav /sdcard/Music/test-tone-2.wav
+            adb shell content call --uri content://media --method scan_volume --arg external_primary || true
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/test-tone-1.wav || true
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/test-tone-2.wav || true
+            sleep 5
+            echo "--- media index ---"
+            adb shell content query --uri content://media/external/audio/media --projection _id:title:duration > media-index.txt || true
+            cat media-index.txt
+            adb install -r ishara-debug.apk
+            adb shell pm grant com.atemmokhtar2.ishara android.permission.READ_MEDIA_AUDIO || true
+            adb logcat -c
+            adb shell am start -n com.atemmokhtar2.ishara/.MainActivity --ez autotest true
+            sleep 25
+            adb exec-out screencap -p > screenshot-library.png || true
+            adb logcat -d > logcat.txt
+            echo "--- app logs ---"
+            grep -E "ISHARA_|Capacitor/Console" logcat.txt | tail -40 || true
+            COUNT=$(grep -o "ISHARA_LIBRARY_COUNT [0-9]*" logcat.txt | tail -1 | awk '{print $2}')
+            echo "library count: ${COUNT:-none}"
+            if [ "${COUNT:-0}" -lt 2 ]; then echo "::error::the app did not list the two test songs"; exit 1; fi
+            if ! grep -q "ISHARA_PLAY OK" logcat.txt; then echo "::error::the app did not play a track"; exit 1; fi
+            echo "emulator test passed"
+
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-evidence
+          path: |
+            logcat.txt
+            screenshot-library.png
+            media-index.txt
+
+  publish:
+    name: Publish APK to release
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ishara-debug-apk
+
+      - name: Publish to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -l
+          TAG=v1.0.0
+          NOTES="Debug-signed Android build of the Ishara offline music player. Auto-imports songs already on the device (MediaStore) after a one-time permission prompt, with the manual file picker as fallback. Built from commit $GITHUB_SHA on $GITHUB_REF_NAME and verified on an Android 14 emulator."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "إشارة 1.1.0 (debug APK)" --notes "$NOTES"
+          else
+            gh release create "$TAG" --title "إشارة 1.1.0 (debug APK)" --notes "$NOTES"
+          fi
+          gh release upload "$TAG" ishara-debug.apk --clobber

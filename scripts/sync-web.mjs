@@ -8,6 +8,7 @@ const files = [
   'db.js',
   'tags.js',
   'nlp.js',
+  'native.js',
   'sw.js',
   'manifest.webmanifest',
   'icon.svg',

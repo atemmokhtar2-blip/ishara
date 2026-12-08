@@ -448,17 +448,29 @@
     setPlayingIcon(false);
     updateNow(t);
     drawWave();
-    DB.getBlob(id).then(function (blob) {
-      if (!blob) { toast('الملف مش موجود على الجهاز'); return; }
-      if (currentId !== id) return;
-      objUrl = URL.createObjectURL(blob);
-      audio.src = objUrl;
+    var nativeSrc = (t.uri && window.NativeLibrary && window.NativeLibrary.srcFor)
+      ? window.NativeLibrary.srcFor(t.uri)
+      : null;
+    if (nativeSrc) {
+      audio.src = nativeSrc;
       audio.load();
       if (autoplay) {
-        var p = audio.play();
-        if (p && p.catch) p.catch(function () { setPlayingIcon(false); });
+        var pn = audio.play();
+        if (pn && pn.catch) pn.catch(function () { setPlayingIcon(false); });
       }
-    });
+    } else {
+      DB.getBlob(id).then(function (blob) {
+        if (!blob) { toast('الملف مش موجود على الجهاز'); return; }
+        if (currentId !== id) return;
+        objUrl = URL.createObjectURL(blob);
+        audio.src = objUrl;
+        audio.load();
+        if (autoplay) {
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () { setPlayingIcon(false); });
+        }
+      });
+    }
     ensurePeaks(id).then(function () { if (currentId === id) drawWave(); });
     markRows();
     el.now.classList.add('is-open');
@@ -646,6 +658,13 @@
     importFiles: importFiles,
     get tracks() { return tracks.slice(); },
     open: openTrack,
-    ask: function (q) { el.ask.value = q; onAsk(); }
+    ask: function (q) { el.ask.value = q; onAsk(); },
+    reload: function () {
+      return DB.allTracks().then(function (rows) {
+        tracks = rows || [];
+        render();
+        return tracks.length;
+      });
+    }
   };
 })();
