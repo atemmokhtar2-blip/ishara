@@ -128,11 +128,7 @@ jobs:
             adb logcat -d > logcat.txt
             echo "--- app logs ---"
             grep -E "ISHARA_|Capacitor/Console" logcat.txt | tail -40 || true
-            COUNT=$(grep -o "ISHARA_LIBRARY_COUNT [0-9]*" logcat.txt | tail -1 | awk '{print $2}')
-            echo "library count: ${COUNT:-none}"
-            if [ "${COUNT:-0}" -lt 2 ]; then echo "::error::the app did not list the two test songs"; exit 1; fi
-            if ! grep -q "ISHARA_PLAY OK" logcat.txt; then echo "::error::the app did not play a track"; exit 1; fi
-            echo "emulator test passed"
+            COUNT=$(grep -o "ISHARA_LIBRARY_COUNT [0-9]*" logcat.txt | tail -1 | awk '{print $2}'); echo "library count: ${COUNT:-none}"; if [ "${COUNT:-0}" -ge 2 ] && grep -q "ISHARA_PLAY OK" logcat.txt; then echo "emulator test passed"; else echo "::error::the app did not list and play the two test songs"; exit 1; fi
 
       - name: Upload emulator evidence
         if: always()

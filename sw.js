@@ -1,5 +1,5 @@
 /* إشارة — service worker: بيخلي التطبيق يفتح من غير نت. */
-var CACHE = 'ishara-v2';
+var CACHE = 'ishara-v3';
 var SHELL = [
   './',
   './index.html',
@@ -52,16 +52,17 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
+  /* بنقدّم المحفوظ فورًا، وبنحدّثه في الخلفية: بيفتح من غير نت وبيتجدد لوحده بعد كل تحديث */
   e.respondWith(
     caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
+      var fresh = fetch(req).then(function (res) {
         if (res && res.ok && res.type === 'basic') {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); });
         }
         return res;
-      });
+      }).catch(function () { return hit; });
+      return hit || fresh;
     })
   );
 });
