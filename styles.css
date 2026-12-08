@@ -302,57 +302,63 @@ h1{margin:0;font-weight:400}
 .foot .btn-ghost{padding:12px 2px}
 
 
-/* ---------- intro: البورتريه بيرسم نفسه ---------- */
+/* ---------- intro: الشكل بيتبني ككتل مش خطوط ---------- */
 .intro{
   position:fixed;inset:0;z-index:60;display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 40%,#120b12 0%,#07060A 62%,#050408 100%);
-  transition:opacity .48s var(--ease);contain:strict;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#100a12 0%,#07060A 60%,#040307 100%);
+  transition:opacity .5s var(--ease);contain:strict;overflow:hidden;
 }
 .intro.is-out{opacity:0;pointer-events:none}
 .intro__stage{display:grid;justify-items:center;gap:10px;transform:translateZ(0)}
 .intro__art{width:min(86vw,380px);height:auto;display:block;overflow:visible}
-.intro__art .s{
-  fill:none;stroke:var(--bone);stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:1;stroke-dashoffset:1;
-  animation:introDraw var(--dur,600ms) cubic-bezier(.25,.7,.3,1) forwards;
+.intro__art .frm{
+  opacity:0;transform:translate3d(0,10px,0) scale(.94);
+  transform-box:fill-box;transform-origin:center;
+  animation:introForm .78s cubic-bezier(.2,.7,.3,1) forwards;
   animation-delay:var(--d,0ms);
 }
-.intro__art .s.ember{stroke:var(--ember)}
-.intro__art .s.dim{stroke:rgba(243,237,228,.38)}
-.intro__art .s.lash{stroke:#F3EDE4}
-.intro__art .f{stroke:none;opacity:0;animation:introFill .7s ease forwards;animation-delay:var(--d,0ms)}
-.intro__art .f.wash{fill:url(#introHair)}
-.intro__art .f.hair{fill:#190a11}
-.intro__art .f.facewash{fill:url(#introFace)}
-.intro__art .f.iris{fill:url(#introIris)}
-.intro__art .f.pupil{fill:#100509}
-.intro__art .f.sclera{fill:#F3EDE4;opacity:0;animation:introFill .6s ease forwards;animation-delay:var(--d,0ms)}
-.intro__art .f.irisRing{fill:none;stroke:rgba(255,190,150,.38);stroke-width:.8;opacity:0;animation:introFill .6s ease forwards;animation-delay:var(--d,0ms)}
-.intro__art .f.fringeShadow{fill:#0a0509;opacity:0;animation:introFill .9s ease forwards;animation-delay:var(--d,0ms)}
-.intro__art .f.neckShadow{fill:#0a0509;opacity:0;animation:introFill .8s ease forwards;animation-delay:var(--d,0ms)}
-.intro__art .f.horn{fill:url(#introHorn)}
-.intro__art .f.hi{fill:#F6F1E9}
-.intro__art .f.hi2{fill:#F6F1E9}
+@keyframes introForm{to{opacity:var(--o,1);transform:none}}
+.intro__art .glow{fill:url(#gGlow);animation:introGlow 1.4s ease forwards;animation-delay:var(--d,0ms)}
+@keyframes introGlow{from{opacity:0}to{opacity:1}}
+.intro__art .hairback{fill:url(#gHair)}
+.intro__art .neck,.intro__art .shoulders{fill:url(#gBody)}
+.intro__art .face{fill:url(#gFace)}
+.intro__art .shad,.intro__art .shad2{fill:url(#gShad);--o:.9}
+.intro__art .shad3{fill:#08040A;--o:.55}
+.intro__art .fr{fill:url(#gHairFr)}
+.intro__art .frlit{fill:none;stroke:#FFB08A;stroke-width:1.1;opacity:0;--o:.42;stroke-linecap:round}
+.intro__art .socket{fill:url(#gSocket);--o:.85}
+.intro__art .sclera{fill:#E8DFD4;--o:.92}
+.intro__art .iris{fill:url(#gIris)}
+.intro__art .pupil{fill:#0E0509}
+.intro__art .spec{fill:#FFF6EE}
+.intro__art .spec2{fill:#FFD9C0;--o:.85}
+.intro__art .lid{fill:#0B0509;--o:.7}
+.intro__art .brow{fill:#160A11}
+.intro__art .mouth{fill:#2A0A10}
+.intro__art .fang{fill:#F3EDE4}
+.intro__art .rim{fill:url(#gRim);--o:.85}
+.intro__art .rim2{fill:url(#gRim);--o:.5}
+.intro__art .pend{fill:#E23A2F}
+.intro__art .spark{fill:#FF6A4A}
 .intro__rule{
   width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--ember),transparent);
-  opacity:0;animation:introFill .6s ease forwards;animation-delay:3050ms;
+  opacity:0;animation:introFill .6s ease forwards;animation-delay:2200ms;
 }
 .intro__title{
   font-family:var(--display);font-size:27px;letter-spacing:.24em;color:var(--bone);
   opacity:0;transform:translate3d(0,7px,0);
-  animation:introTitle .7s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:2900ms;
+  animation:introTitle .7s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:2100ms;
 }
-@keyframes introDraw{to{stroke-dashoffset:0}}
 @keyframes introFill{to{opacity:1}}
 @keyframes introTitle{to{opacity:1;transform:none}}
 .intro.is-short .intro__art{display:none}
 .intro.is-short .intro__title{animation-delay:120ms}
 .intro.is-short .intro__rule{animation-delay:240ms}
 @media (prefers-reduced-motion:reduce){
-  .intro__art .s,.intro__art .f,.intro__title,.intro__rule{
+  .intro__art .frm,.intro__art .glow,.intro__title,.intro__rule{
     animation-duration:1ms !important;animation-delay:0ms !important;
   }
-  .intro__art .s{stroke-dashoffset:0}
 }
 .foot[hidden]{display:none}
 

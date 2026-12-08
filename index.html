@@ -22,118 +22,58 @@
   <div class="intro__stage">
     <svg class="intro__art" viewBox="0 0 360 480" role="img" aria-label="إشارة">
       <defs>
-        <linearGradient id="introHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3A0C12"/><stop offset=".55" stop-color="#8E1E2A"/><stop offset="1" stop-color="#FF6A4A"/></linearGradient>
-        <linearGradient id="introHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E23A2F" stop-opacity=".34"/><stop offset=".5" stop-color="#8E1E2A" stop-opacity=".18"/><stop offset="1" stop-color="#E23A2F" stop-opacity="0"/></linearGradient>
-        <radialGradient id="introIris" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FF8A5C"/><stop offset=".55" stop-color="#E23A2F"/><stop offset="1" stop-color="#6E0F16"/></radialGradient>
-        <linearGradient id="introFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EDE4" stop-opacity=".10"/><stop offset="1" stop-color="#F3EDE4" stop-opacity="0"/></linearGradient>
+        <radialGradient id="gGlow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#E23A2F" stop-opacity=".30"/><stop offset=".55" stop-color="#8E1E2A" stop-opacity=".12"/><stop offset="1" stop-color="#E23A2F" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08050A"/><stop offset=".55" stop-color="#2A0E16"/><stop offset="1" stop-color="#7A1A20"/></linearGradient>
+        <linearGradient id="gHairFr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12070D"/><stop offset="1" stop-color="#4A1220"/></linearGradient>
+        <linearGradient id="gFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1A20"/><stop offset=".6" stop-color="#2A1218"/><stop offset="1" stop-color="#1A0A10"/></linearGradient>
+        <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0A10"/><stop offset="1" stop-color="#0A0509"/></linearGradient>
+        <linearGradient id="gShad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08040A" stop-opacity=".85"/><stop offset="1" stop-color="#08040A" stop-opacity="0"/></linearGradient>
+        <radialGradient id="gIris" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".35" stop-color="#FF6A3A"/><stop offset=".75" stop-color="#C01F2A"/><stop offset="1" stop-color="#5A0A12"/></radialGradient>
+        <radialGradient id="gSocket" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#08040A" stop-opacity=".9"/><stop offset="1" stop-color="#08040A" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A5C" stop-opacity=".95"/><stop offset="1" stop-color="#E23A2F" stop-opacity="0"/></linearGradient>
+        <filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
       </defs>
       <g transform="translate(-10.8 -14) scale(1.06)">
-      <circle class="s dim thin" pathLength="1" cx="180" cy="224" r="152" style="--d:0ms;--dur:900ms"/>
-      <circle class="s dim thin" pathLength="1" cx="180" cy="224" r="134" style="--d:90ms;--dur:1100ms"/>
-      <path class="s ember" pathLength="1" style="--d:60ms;--dur:520ms" stroke-width="1.15" d="M140 98 C128 74 130 54 144 40 C148 58 152 78 154 98"/>
-      <path class="s ember" pathLength="1" style="--d:110ms;--dur:520ms" stroke-width="1.15" d="M220 98 C232 74 230 54 216 40 C212 58 208 78 206 98"/>
-      <path class="f horn" style="--d:380ms" d="M140 98 C128 74 130 54 144 40 C148 58 152 78 154 98 Z"/>
-      <path class="f horn" style="--d:400ms" d="M220 98 C232 74 230 54 216 40 C212 58 208 78 206 98 Z"/>
-      <path class="s " pathLength="1" style="--d:900ms;--dur:620ms" stroke-width="1.0" d="M118 122 C108 170 104 222 106 270"/>
-      <path class="s " pathLength="1" style="--d:960ms;--dur:620ms" stroke-width="0.95" d="M110 142 C100 188 96 236 98 280"/>
-      <path class="s " pathLength="1" style="--d:1020ms;--dur:620ms" stroke-width="0.9" d="M124 108 C116 160 112 214 114 264"/>
-      <path class="s " pathLength="1" style="--d:1080ms;--dur:600ms" stroke-width="0.85" d="M104 162 C96 204 92 246 94 286"/>
-      <path class="s " pathLength="1" style="--d:1140ms;--dur:600ms" stroke-width="0.8" d="M112 104 C106 150 102 196 104 242"/>
-      <path class="s " pathLength="1" style="--d:1200ms;--dur:580ms" stroke-width="0.8" d="M96 190 C90 228 88 264 90 298"/>
-      <path class="s dim" pathLength="1" style="--d:1180ms;--dur:460ms" stroke-width="0.75" d="M124 196 C130 168 146 146 168 134"/>
-      <path class="s dim" pathLength="1" style="--d:1240ms;--dur:460ms" stroke-width="0.7" d="M126 178 C136 152 154 136 178 130"/>
-      <path class="s dim" pathLength="1" style="--d:1300ms;--dur:440ms" stroke-width="0.65" d="M128 210 C126 176 134 148 152 130"/>
-      <path class="s " pathLength="1" style="--d:1320ms;--dur:520ms" stroke-width="1.25" d="M128 214 C132 176 148 150 170 138 L160 212 Z"/>
-      <path class="s " pathLength="1" style="--d:1380ms;--dur:520ms" stroke-width="1.2" d="M154 212 C160 172 172 146 192 136 L182 212 Z"/>
-      <path class="s dim" pathLength="1" style="--d:1420ms;--dur:340ms" stroke-width="0.7" d="M150 148 C146 176 144 196 144 214"/>
-      <path class="s dim" pathLength="1" style="--d:1450ms;--dur:340ms" stroke-width="0.65" d="M170 140 C164 170 160 192 158 212"/>
-      <path class="s " pathLength="1" style="--d:1560ms;--dur:260ms" stroke-width="1.2" d="M126 186 C136 178 154 176 166 181"/>
-      <path class="s dim" pathLength="1" style="--d:1620ms;--dur:140ms" stroke-width="0.8" d="M132 183 L136 177"/>
-      <path class="s dim" pathLength="1" style="--d:1650ms;--dur:140ms" stroke-width="0.8" d="M141 180 L144 175"/>
-      <path class="s dim" pathLength="1" style="--d:1680ms;--dur:140ms" stroke-width="0.8" d="M150 178 L152 174"/>
-      <path class="s lash" pathLength="1" style="--d:1720ms;--dur:420ms" stroke-width="3.0" d="M124 206 C132 188 158 184 172 197"/>
-      <path class="s lash" pathLength="1" style="--d:1800ms;--dur:220ms" stroke-width="1.7" d="M121 200 C118 194 118 189 120 184"/>
-      <path class="s dim" pathLength="1" style="--d:1760ms;--dur:300ms" stroke-width="0.7" d="M128 196 C138 185 160 182 172 190"/>
-      <path class="s " pathLength="1" style="--d:1840ms;--dur:340ms" stroke-width="1.05" d="M128 214 C136 236 162 240 172 212"/>
-      <path class="s dim" pathLength="1" style="--d:1900ms;--dur:240ms" stroke-width="0.7" d="M136 231 C142 236 150 238 158 237"/>
-      <path class="s ember" pathLength="1" style="--d:1980ms;--dur:260ms" stroke-width="0.9" d="M141 222 C146 229 156 229 160 221"/>
-      <path class="s dim" pathLength="1" style="--d:1880ms;--dur:320ms" stroke-width="0.65" d="M226 232 C222 252 214 268 204 278"/>
-      <path class="s dim" pathLength="1" style="--d:1920ms;--dur:300ms" stroke-width="0.6" d="M148 288 C158 300 170 307 180 309"/>
-      <path class="s dim" pathLength="1" style="--d:1980ms;--dur:220ms" stroke-width="0.6" d="M184 240 C186 246 186 250 184 252"/>
-      <path class="s " pathLength="1" style="--d:2000ms;--dur:160ms" stroke-width="0.8" d="M196 276 L198 272"/>
-      <path class="s " pathLength="1" style="--d:2040ms;--dur:240ms" stroke-width="0.9" d="M190 279 L192.5 287 L195.5 279"/>
-      <path class="s " pathLength="1" style="--d:2080ms;--dur:240ms" stroke-width="1.05" d="M158 300 L156 330"/>
-      <path class="s dim" pathLength="1" style="--d:2120ms;--dur:260ms" stroke-width="0.6" d="M162 306 C172 314 178 316 180 316"/>
-      <path class="s dim" pathLength="1" style="--d:2160ms;--dur:180ms" stroke-width="0.7" d="M156 330 L152 336"/>
-      <path class="s " pathLength="1" style="--d:2200ms;--dur:560ms" stroke-width="1.2" d="M156 332 C128 340 100 356 88 386"/>
-      <path class="s dim" pathLength="1" style="--d:2320ms;--dur:420ms" stroke-width="0.7" d="M120 372 C132 386 150 398 172 404"/>
-      <path class="s dim" pathLength="1" style="--d:2400ms;--dur:160ms" stroke-width="0.7" d="M171 354 L176 354"/>
-      <g transform="translate(360 0) scale(-1 1)">
-      <path class="s " pathLength="1" style="--d:940ms;--dur:620ms" stroke-width="1.0" d="M118 122 C108 170 104 222 106 270"/>
-      <path class="s " pathLength="1" style="--d:1000ms;--dur:620ms" stroke-width="0.95" d="M110 142 C100 188 96 236 98 280"/>
-      <path class="s " pathLength="1" style="--d:1060ms;--dur:620ms" stroke-width="0.9" d="M124 108 C116 160 112 214 114 264"/>
-      <path class="s " pathLength="1" style="--d:1120ms;--dur:600ms" stroke-width="0.85" d="M104 162 C96 204 92 246 94 286"/>
-      <path class="s " pathLength="1" style="--d:1180ms;--dur:600ms" stroke-width="0.8" d="M112 104 C106 150 102 196 104 242"/>
-      <path class="s " pathLength="1" style="--d:1240ms;--dur:580ms" stroke-width="0.8" d="M96 190 C90 228 88 264 90 298"/>
-      <path class="s dim" pathLength="1" style="--d:1220ms;--dur:460ms" stroke-width="0.75" d="M124 196 C130 168 146 146 168 134"/>
-      <path class="s dim" pathLength="1" style="--d:1280ms;--dur:460ms" stroke-width="0.7" d="M126 178 C136 152 154 136 178 130"/>
-      <path class="s dim" pathLength="1" style="--d:1340ms;--dur:440ms" stroke-width="0.65" d="M128 210 C126 176 134 148 152 130"/>
-      <path class="s " pathLength="1" style="--d:1360ms;--dur:520ms" stroke-width="1.25" d="M128 214 C132 176 148 150 170 138 L160 212 Z"/>
-      <path class="s " pathLength="1" style="--d:1420ms;--dur:520ms" stroke-width="1.2" d="M154 212 C160 172 172 146 192 136 L182 212 Z"/>
-      <path class="s dim" pathLength="1" style="--d:1460ms;--dur:340ms" stroke-width="0.7" d="M150 148 C146 176 144 196 144 214"/>
-      <path class="s dim" pathLength="1" style="--d:1490ms;--dur:340ms" stroke-width="0.65" d="M170 140 C164 170 160 192 158 212"/>
-      <path class="s " pathLength="1" style="--d:1600ms;--dur:260ms" stroke-width="1.2" d="M126 186 C136 178 154 176 166 181"/>
-      <path class="s dim" pathLength="1" style="--d:1660ms;--dur:140ms" stroke-width="0.8" d="M132 183 L136 177"/>
-      <path class="s dim" pathLength="1" style="--d:1690ms;--dur:140ms" stroke-width="0.8" d="M141 180 L144 175"/>
-      <path class="s dim" pathLength="1" style="--d:1720ms;--dur:140ms" stroke-width="0.8" d="M150 178 L152 174"/>
-      <path class="s lash" pathLength="1" style="--d:1760ms;--dur:420ms" stroke-width="3.0" d="M124 206 C132 188 158 184 172 197"/>
-      <path class="s lash" pathLength="1" style="--d:1840ms;--dur:220ms" stroke-width="1.7" d="M121 200 C118 194 118 189 120 184"/>
-      <path class="s dim" pathLength="1" style="--d:1800ms;--dur:300ms" stroke-width="0.7" d="M128 196 C138 185 160 182 172 190"/>
-      <path class="s " pathLength="1" style="--d:1880ms;--dur:340ms" stroke-width="1.05" d="M128 214 C136 236 162 240 172 212"/>
-      <path class="s dim" pathLength="1" style="--d:1940ms;--dur:240ms" stroke-width="0.7" d="M136 231 C142 236 150 238 158 237"/>
-      <path class="s ember" pathLength="1" style="--d:2020ms;--dur:260ms" stroke-width="0.9" d="M141 222 C146 229 156 229 160 221"/>
-      <path class="s dim" pathLength="1" style="--d:1920ms;--dur:320ms" stroke-width="0.65" d="M226 232 C222 252 214 268 204 278"/>
-      <path class="s dim" pathLength="1" style="--d:1960ms;--dur:300ms" stroke-width="0.6" d="M148 288 C158 300 170 307 180 309"/>
-      <path class="s dim" pathLength="1" style="--d:2020ms;--dur:220ms" stroke-width="0.6" d="M184 240 C186 246 186 250 184 252"/>
-      <path class="s " pathLength="1" style="--d:2040ms;--dur:160ms" stroke-width="0.8" d="M196 276 L198 272"/>
-      <path class="s " pathLength="1" style="--d:2080ms;--dur:240ms" stroke-width="0.9" d="M190 279 L192.5 287 L195.5 279"/>
-      <path class="s " pathLength="1" style="--d:2120ms;--dur:240ms" stroke-width="1.05" d="M158 300 L156 330"/>
-      <path class="s dim" pathLength="1" style="--d:2160ms;--dur:260ms" stroke-width="0.6" d="M162 306 C172 314 178 316 180 316"/>
-      <path class="s dim" pathLength="1" style="--d:2200ms;--dur:180ms" stroke-width="0.7" d="M156 330 L152 336"/>
-      <path class="s " pathLength="1" style="--d:2240ms;--dur:560ms" stroke-width="1.2" d="M156 332 C128 340 100 356 88 386"/>
-      <path class="s dim" pathLength="1" style="--d:2360ms;--dur:420ms" stroke-width="0.7" d="M120 372 C132 386 150 398 172 404"/>
-      <path class="s dim" pathLength="1" style="--d:2440ms;--dur:160ms" stroke-width="0.7" d="M171 354 L176 354"/>
-      </g>
-      <path class="s " pathLength="1" style="--d:300ms;--dur:900ms" stroke-width="1.35" d="M180 40 C118 40 86 88 86 158 C86 238 98 306 106 360 L128 350 C120 296 118 244 122 202 C140 178 160 166 180 164 C200 166 220 178 238 202 C242 244 240 296 232 350 L254 360 C262 306 274 238 274 158 C274 88 242 40 180 40 Z"/>
-      <path class="s dim" pathLength="1" style="--d:1000ms;--dur:240ms" stroke-width="0.8" d="M180 46 L180 122"/>
-      <path class="s " pathLength="1" style="--d:1300ms;--dur:620ms" stroke-width="1.5" d="M126 176 C122 220 130 254 142 276 C154 296 168 306 180 309 C192 306 206 296 218 276 C230 254 238 220 234 176"/>
-      <path class="s dim" pathLength="1" style="--d:1960ms;--dur:220ms" stroke-width="0.7" d="M172 301 C176 305 184 305 188 301"/>
-      <path class="s dim" pathLength="1" style="--d:1940ms;--dur:280ms" stroke-width="0.65" d="M176 224 C173 236 172 244 174 250"/>
-      <path class="s " pathLength="1" style="--d:2000ms;--dur:240ms" stroke-width="0.85" d="M174 252 C177 255 181 255 184 252"/>
-      <path class="s " pathLength="1" style="--d:2020ms;--dur:300ms" stroke-width="1.1" d="M166 278 C174 283 188 282 196 276"/>
-      <path class="s " pathLength="1" style="--d:2060ms;--dur:260ms" stroke-width="0.85" d="M170 285 C176 289 186 289 192 285"/>
-      <path class="s " pathLength="1" style="--d:2180ms;--dur:320ms" stroke-width="1.2" d="M156 330 L180 360 L204 330"/>
-      <path class="s dim" pathLength="1" style="--d:2220ms;--dur:180ms" stroke-width="0.7" d="M204 330 L208 336"/>
-      <path class="s " pathLength="1" style="--d:2240ms;--dur:560ms" stroke-width="1.2" d="M204 332 C232 340 260 356 272 386"/>
-      <path class="s dim" pathLength="1" style="--d:2340ms;--dur:420ms" stroke-width="0.7" d="M240 372 C228 386 210 398 188 404"/>
-      <path class="s " pathLength="1" style="--d:2320ms;--dur:560ms" stroke-width="1.1" d="M88 386 C112 400 144 410 180 410 C216 410 248 400 272 386"/>
-      <path class="s ember" pathLength="1" style="--d:2380ms;--dur:420ms" stroke-width="1.15" d="M180 342 L189 354 L180 366 L171 354 Z"/>
-      <path class="s ember" pathLength="1" style="--d:2520ms;--dur:440ms" stroke-width="1.1" d="M250 232 L253.4 241.6 L263 245 L253.4 248.4 L250 258 L246.6 248.4 L237 245 L246.6 241.6 Z"/>
-      <ellipse class="f sclera" cx="150" cy="213" rx="16" ry="9.5" style="--d:1500ms"/>
-      <ellipse class="f iris" cx="150" cy="213" rx="13.5" ry="15" style="--d:1560ms"/>
-      <ellipse class="f pupil" cx="150" cy="215" rx="5.5" ry="8" style="--d:1700ms"/>
-      <circle class="f hi" cx="143" cy="204" r="4.4" style="--d:1760ms"/>
-      <circle class="f hi2" cx="157" cy="222" r="2" style="--d:1800ms"/>
-      <g transform="translate(360 0) scale(-1 1)">
-      <ellipse class="f sclera" cx="150" cy="213" rx="16" ry="9.5" style="--d:1540ms"/>
-      <ellipse class="f iris" cx="150" cy="213" rx="13.5" ry="15" style="--d:1600ms"/>
-      <ellipse class="f pupil" cx="150" cy="215" rx="5.5" ry="8" style="--d:1740ms"/>
-      <circle class="f hi" cx="143" cy="204" r="4.4" style="--d:1800ms"/>
-      <circle class="f hi2" cx="157" cy="222" r="2" style="--d:1840ms"/>
-      </g>
-      <path class="f wash" style="--d:2400ms" d="M180 40 C118 40 86 88 86 158 C86 238 98 306 106 360 L128 350 C120 296 118 244 122 202 C140 178 160 166 180 164 C200 166 220 178 238 202 C242 244 240 296 232 350 L254 360 C262 306 274 238 274 158 C274 88 242 40 180 40 Z"/>
-      <path class="f facewash" style="--d:1500ms" d="M126 176 C122 220 130 254 142 276 C154 296 168 306 180 309 C192 306 206 296 218 276 C230 254 238 220 234 176 C236 226 218 296 180 314 C142 296 124 226 126 176 Z"/>
-      <path class="f neckShadow" style="--d:2200ms" d="M160 304 C170 316 190 316 200 304 L200 314 C190 324 170 324 160 314 Z"/>
+      <ellipse class="frm glow" cx="180" cy="210" rx="150" ry="170" style="--d:0ms"/>
+      <path class="frm hairback" d="M180 40 C118 40 86 88 86 158 C86 240 98 308 106 362 L134 348 C124 292 122 240 126 200 C144 176 162 166 180 164 C198 166 216 176 234 200 C238 240 236 292 226 348 L254 362 C262 308 274 240 274 158 C274 88 242 40 180 40 Z" style="--d:120ms"/>
+      <path class="frm neck" d="M158 296 L156 334 L204 334 L202 296 Z" style="--d:260ms"/>
+      <path class="frm shoulders" d="M156 330 C128 338 98 356 86 388 C112 402 146 412 180 412 C214 412 248 402 274 388 C262 356 232 338 204 330 C200 356 190 366 180 366 C170 366 160 356 156 330 Z" style="--d:340ms"/>
+      <path class="frm face" d="M126 176 C122 220 130 254 142 276 C154 296 168 306 180 309 C192 306 206 296 218 276 C230 254 238 220 234 176 C232 214 214 262 180 268 C146 262 128 214 126 176 Z" style="--d:420ms"/>
+      <path class="frm shad" d="M126 176 C130 206 142 226 180 232 C218 226 230 206 234 176 C230 200 210 214 180 214 C150 214 130 200 126 176 Z" style="--d:600ms"/>
+      <path class="frm shad2" d="M140 276 C150 296 166 308 180 310 C194 308 210 296 220 276 C214 292 198 302 180 302 C162 302 146 292 140 276 Z" style="--d:660ms"/>
+      <path class="frm fr" d="M112 206 C118 168 134 140 158 126 L150 208 Z" style="--d:700ms"/>
+      <path class="frm frlit" d="M112 206 C118 168 134 140 158 126 L150 208 Z" style="--d:820ms"/>
+      <path class="frm fr" d="M138 208 C146 166 160 140 184 128 L176 210 Z" style="--d:760ms"/>
+      <path class="frm frlit" d="M138 208 C146 166 160 140 184 128 L176 210 Z" style="--d:880ms"/>
+      <path class="frm fr" d="M164 210 C172 168 186 144 208 134 L200 210 Z" style="--d:820ms"/>
+      <path class="frm frlit" d="M164 210 C172 168 186 144 208 134 L200 210 Z" style="--d:940ms"/>
+      <path class="frm fr" d="M190 210 C198 172 212 150 232 142 L226 210 Z" style="--d:880ms"/>
+      <path class="frm frlit" d="M190 210 C198 172 212 150 232 142 L226 210 Z" style="--d:1000ms"/>
+      <path class="frm fr" d="M214 208 C222 176 234 158 250 152 L244 208 Z" style="--d:940ms"/>
+      <path class="frm frlit" d="M214 208 C222 176 234 158 250 152 L244 208 Z" style="--d:1060ms"/>
+      <ellipse class="frm socket" cx="150" cy="214" rx="21" ry="15" style="--d:900ms"/>
+      <ellipse class="frm sclera" cx="150" cy="214" rx="15.5" ry="9.5" style="--d:980ms"/>
+      <ellipse class="frm iris" cx="150" cy="213" rx="11" ry="12.5" style="--d:1060ms"/>
+      <ellipse class="frm pupil" cx="150" cy="214" rx="4.8" ry="7" style="--d:1140ms"/>
+      <circle class="frm spec" cx="145" cy="206" r="3.6" style="--d:1200ms"/>
+      <circle class="frm spec2" cx="156" cy="221" r="1.6" style="--d:1240ms"/>
+      <path class="frm lid" d="M134 206 C141 196 159 194 166 199 C166 193 159 196 134 206 Z" style="--d:1280ms"/>
+      <path class="frm brow" d="M128 190 C138 184 158 182 170 186 L170 190 C160 186 142 186 128 191 Z" style="--d:1340ms"/>
+      <ellipse class="frm socket" cx="210" cy="214" rx="21" ry="15" style="--d:900ms"/>
+      <ellipse class="frm sclera" cx="210" cy="214" rx="15.5" ry="9.5" style="--d:980ms"/>
+      <ellipse class="frm iris" cx="210" cy="213" rx="11" ry="12.5" style="--d:1060ms"/>
+      <ellipse class="frm pupil" cx="210" cy="214" rx="4.8" ry="7" style="--d:1140ms"/>
+      <circle class="frm spec" cx="205" cy="206" r="3.6" style="--d:1200ms"/>
+      <circle class="frm spec2" cx="216" cy="221" r="1.6" style="--d:1240ms"/>
+      <path class="frm lid" d="M194 206 C201 196 219 194 226 199 C226 193 219 196 194 206 Z" style="--d:1280ms"/>
+      <path class="frm brow" d="M188 190 C198 184 218 182 230 186 L230 190 C220 186 202 186 188 191 Z" style="--d:1340ms"/>
+      <path class="frm shad3" d="M176 222 C172 236 172 246 176 252 C180 254 184 253 186 250 C182 246 181 236 183 222 Z" style="--d:1400ms"/>
+      <path class="frm mouth" d="M166 278 C174 284 188 283 196 276 C190 282 176 288 168 282 Z" style="--d:1460ms"/>
+      <path class="frm fang" d="M189 279 L192 288 L195.5 279 Z" style="--d:1500ms"/>
+      <path class="frm rim" d="M86 158 C86 240 98 308 106 362 L120 356 C110 300 100 236 100 160 C100 110 118 78 146 60 C114 74 86 108 86 158 Z" style="--d:1620ms"/>
+      <path class="frm rim2" d="M126 200 C124 240 128 292 136 340 L130 344 C122 296 118 242 120 202 Z" style="--d:1680ms"/>
+      <path class="frm pend" d="M180 342 L189 354 L180 366 L171 354 Z" style="--d:1760ms"/>
+      <path class="frm spark" d="M250 232 L253.4 241.6 L263 245 L253.4 248.4 L250 258 L246.6 248.4 L237 245 L246.6 241.6 Z" style="--d:1840ms"/>
       </g>
     </svg>
     <span class="intro__rule"></span>
@@ -153,7 +93,7 @@
     try { localStorage.setItem('isharaIntroSeen', '1'); } catch (e) {}
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 560);
   }
-  setTimeout(out, seen ? 1150 : 4600);
+  setTimeout(out, seen ? 1150 : 3400);
   el.addEventListener('pointerdown', out);
 })();
 </script>

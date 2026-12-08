@@ -1,5 +1,5 @@
 /* إشارة — service worker: بيخلي التطبيق يفتح من غير نت. */
-var CACHE = 'ishara-v6';
+var CACHE = 'ishara-v7';
 var SHELL = [
   './',
   './index.html',
