@@ -195,6 +195,18 @@
   });
 
   /* تسلسل الاختبار على المحاكي: المكتبة، بعدين بحث، بعدين تشغيل */
+  function measureFps() {
+    var frames = 0;
+    var start = performance.now();
+    function tick(now) {
+      frames++;
+      if (now - start < 3000) { requestAnimationFrame(tick); return; }
+      var fps = frames / ((now - start) / 1000);
+      console.log('ISHARA_FPS ' + fps.toFixed(1));
+    }
+    requestAnimationFrame(tick);
+  }
+
   global.__isharaAutotest = function () {
     function run() {
       var lib = global.__ishara;
@@ -208,7 +220,7 @@
         var vis = (lib.tracks || []).filter(function (t) { return t.id && true; });
         console.log('ISHARA_SEARCH_COUNT ' + n);
         console.log('ISHARA_SEARCH_QUERY song -> ' + n + ' results of ' + vis.length);
-      }, 8000);
+      }, 12000);
 
       setTimeout(function () {
         lib.search('');
@@ -221,6 +233,7 @@
           var t = a ? a.currentTime : -1;
           var d = a ? a.duration : NaN;
           var mini = document.getElementById('miniPlayer');
+          measureFps();
           console.log('ISHARA_PLAY ' + (t > 0.5 ? 'OK' : 'FAIL') +
             ' title=' + first.title +
             ' currentTime=' + (a ? a.currentTime.toFixed(2) : 'n/a') +
@@ -229,7 +242,7 @@
             ' miniVisible=' + (mini ? !mini.hidden : 'n/a') +
             ' src=' + (a ? String(a.currentSrc || a.src).slice(0, 40) : 'n/a'));
         }, 5000);
-      }, 14000);
+      }, 20000);
     }
     var p = global.__isharaSyncPromise || Promise.resolve();
     p.then(run, run);

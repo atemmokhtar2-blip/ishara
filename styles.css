@@ -43,12 +43,16 @@ h1{margin:0;font-weight:400}
 .aura{
   position:fixed;inset:-20% -10% auto -10%;height:70vh;pointer-events:none;z-index:0;
   background:
-    radial-gradient(60% 55% at 78% 0%, rgba(226,58,47,.20), transparent 70%),
-    radial-gradient(45% 40% at 10% 6%, rgba(120,40,180,.12), transparent 72%);
-  filter:blur(6px);
-  animation:auraBreath 14s ease-in-out infinite;
+    radial-gradient(60% 55% at 78% 0%, rgba(226,58,47,.22), transparent 70%),
+    radial-gradient(45% 40% at 10% 6%, rgba(120,40,180,.14), transparent 72%);
+  filter:blur(8px);
+  animation:auraBreath 16s ease-in-out infinite;
+  will-change:transform,opacity;
 }
-@keyframes auraBreath{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes auraBreath{
+  0%,100%{opacity:.82;transform:translate3d(0,0,0) scale(1)}
+  50%{opacity:1;transform:translate3d(-2%,1.5%,0) scale(1.06)}
+}
 
 /* ---------- screens ---------- */
 .screen{
@@ -78,7 +82,13 @@ h1{margin:0;font-weight:400}
 .screen--now.is-open .upnext{transition-delay:.2s}
 .now__glow{
   position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(70% 40% at 50% 0%, rgba(226,58,47,.16), transparent 70%);
+  background:radial-gradient(70% 40% at 50% 0%, rgba(226,58,47,.18), transparent 70%);
+}
+.screen--now::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgba(0,0,0,.55), transparent 60%),
+    radial-gradient(90% 50% at 50% -10%, rgba(226,58,47,.10), transparent 70%);
 }
 
 /* ---------- top bar ---------- */
@@ -164,7 +174,7 @@ h1{margin:0;font-weight:400}
 }
 .row--in{animation:rise .42s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
-.row:active{background:rgba(243,237,228,.03)}
+.row:active{background:rgba(243,237,228,.04);transform:scale(.996)}
 .row__n{font-family:var(--num);font-size:10px;color:var(--bone-34);letter-spacing:.04em}
 .row__main{min-width:0}
 .row__t{
@@ -216,7 +226,9 @@ h1{margin:0;font-weight:400}
 .mini{
   flex:0 0 auto;display:flex;align-items:center;gap:6px;
   margin:0 0 8px;padding:6px 6px 6px 10px;
-  background:linear-gradient(180deg,rgba(18,16,26,.96),rgba(12,10,16,.96));
+  background:linear-gradient(180deg,rgba(22,19,32,.78),rgba(10,9,14,.86));
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+  backdrop-filter:blur(18px) saturate(1.25);
   border:1px solid var(--hair);border-top:1px solid var(--ember-28);
   border-radius:3px;position:relative;z-index:2;
   animation:miniIn .34s var(--ease) both;
