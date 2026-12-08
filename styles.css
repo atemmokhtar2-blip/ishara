@@ -221,7 +221,7 @@ h1{margin:0;font-weight:400}
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed;left:50%;bottom:calc(var(--safe-b) + 22px);transform:translateX(-50%);
+  position:fixed;left:50%;bottom:calc(var(--safe-b) + 112px);transform:translateX(-50%);
   max-width:calc(100vw - 40px);
   background:var(--ink);color:var(--paper);
   font-size:12px;line-height:1.5;padding:11px 15px;border-radius:2px;
