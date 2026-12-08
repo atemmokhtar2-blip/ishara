@@ -145,8 +145,10 @@ jobs:
             adb shell input keyevent 4
             sleep 3
             adb exec-out screencap -p > shot-4-library-cleared.png || true
+            adb shell input keyevent 111
+            sleep 2
             adb shell input keyevent 4
-            sleep 4
+            sleep 5
             adb shell dumpsys window | grep -m1 mCurrentFocus > resumed-after-root-back.txt || true
             cat resumed-after-root-back.txt
             adb logcat -d > logcat.txt
