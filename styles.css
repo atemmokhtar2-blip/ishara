@@ -326,6 +326,10 @@ h1{margin:0;font-weight:400}
 .intro__art .f.facewash{fill:url(#introFace)}
 .intro__art .f.iris{fill:url(#introIris)}
 .intro__art .f.pupil{fill:#100509}
+.intro__art .f.sclera{fill:#F3EDE4;opacity:0;animation:introFill .6s ease forwards;animation-delay:var(--d,0ms)}
+.intro__art .f.irisRing{fill:none;stroke:rgba(255,190,150,.38);stroke-width:.8;opacity:0;animation:introFill .6s ease forwards;animation-delay:var(--d,0ms)}
+.intro__art .f.fringeShadow{fill:#0a0509;opacity:0;animation:introFill .9s ease forwards;animation-delay:var(--d,0ms)}
+.intro__art .f.neckShadow{fill:#0a0509;opacity:0;animation:introFill .8s ease forwards;animation-delay:var(--d,0ms)}
 .intro__art .f.horn{fill:url(#introHorn)}
 .intro__art .f.hi{fill:#F6F1E9}
 .intro__art .f.hi2{fill:#F6F1E9}
