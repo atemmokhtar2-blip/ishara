@@ -113,9 +113,7 @@ jobs:
             set -e
             adb shell 'for i in $(seq 1 40); do [ -d /sdcard/Music ] && exit 0; sleep 1; done; exit 1'
             adb shell mkdir -p /sdcard/Music
-            for f in alpha-song-one.wav beta-track-two.wav; do
-              for i in 1 2 3 4 5; do adb push "$f" "/sdcard/Music/$f" && break; echo "push retry $i for $f"; sleep 3; done
-            done
+            for f in alpha-song-one.wav beta-track-two.wav; do for i in 1 2 3 4 5; do adb push "$f" "/sdcard/Music/$f" && break; echo "push retry $i for $f"; sleep 3; done; done
             adb shell ls -l /sdcard/Music
             FILES=$(adb shell ls /sdcard/Music | grep -c wav || true); echo "test files on device: ${FILES:-0}"; if [ "${FILES:-0}" -lt 2 ]; then echo "::error::test audio did not land on the device"; exit 1; fi
             adb shell content call --uri content://media --method scan_volume --arg external_primary || true
