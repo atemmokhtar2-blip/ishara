@@ -47,6 +47,7 @@
   try { seen = localStorage.getItem('isharaIntroSeen') === '1'; } catch (e) {}
   if (seen) el.classList.add('is-short');
   function out() {
+    if (window.__ISHARA_FREEZE__) return;
     if (!el.parentNode) return;
     el.classList.add('is-out');
     try { localStorage.setItem('isharaIntroSeen', '1'); } catch (e) {}

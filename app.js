@@ -711,6 +711,7 @@
   var introEl = document.getElementById('intro');
   var introOver = false;
   function endIntro() {
+    if (window.__ISHARA_FREEZE__) return;
     if (!introEl || introOver) return;
     introOver = true;
     introEl.classList.add('is-out');

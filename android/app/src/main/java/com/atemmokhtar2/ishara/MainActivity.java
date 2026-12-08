@@ -28,6 +28,24 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
+        String introT = getIntent() != null ? getIntent().getStringExtra("introT") : null;
+        if (introT != null && introT.matches("[0-9]{1,6}")) {
+            final String t = introT;
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                if (getBridge() == null) return;
+                getBridge().eval(
+                    "(function(){var T=" + t + ";window.__ISHARA_FREEZE__=T;var n=0;" +
+                    "var iv=setInterval(function(){" +
+                    "if(!document.getElementById('intro')){if(++n>60)clearInterval(iv);return;}" +
+                    "clearInterval(iv);" +
+                    "try{document.getAnimations().forEach(function(a){try{a.pause();a.currentTime=T;}catch(e){}});}catch(e){}" +
+                    "try{window.dispatchEvent(new CustomEvent('ishara:freeze',{detail:T}));}catch(e){}" +
+                    "console.log('ISHARA_FREEZE '+T);},200);})()",
+                    null
+                );
+            }, 600);
+        }
+
     /**
      * زر الرجوع: لو فيه حاجة مفتوحة في الويب (مشغل أو شيت) تتقفل الأول،
      * والخروج من التطبيق بيحصل من الجذر بس.

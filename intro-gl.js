@@ -101,11 +101,7 @@
     fields.length = 0;
   }
 
-  function frame(now) {
-    if (stopped) return;
-    if (!t0) t0 = now;
-    var el = now - t0, t = Math.min(1, el / DUR);
-    if (el > DUR) { stop(); return; }
+  function drawAt(t) {
     for (var i = 0; i < fields.length; i++) {
       var f = fields[i], gl = f.gl, cv = f.cv;
       var w = cv.clientWidth || 1, h = cv.clientHeight || 1;
@@ -117,6 +113,14 @@
       gl.uniform2f(f.uRes, cv.width, cv.height);
       gl.drawArrays(gl.POINTS, 0, f.count);
     }
+  }
+
+  function frame(now) {
+    if (stopped) return;
+    if (!t0) t0 = now;
+    var el = now - t0, t = Math.min(1, el / DUR);
+    if (el > DUR) { stop(); return; }
+    drawAt(t);
     raf = requestAnimationFrame(frame);
   }
 
@@ -180,4 +184,13 @@
 
   host.addEventListener('pointerdown', stop);
   window.addEventListener('ishara:intro-end', stop);
+
+  // إطار متجمّد للتصوير بس (مش شغال في الاستخدام العادي)
+  window.addEventListener('ishara:freeze', function (ev) {
+    var T = +ev.detail || 0;
+    stopped = true;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    drawAt(Math.min(1, T / DUR));
+  });
 })();
