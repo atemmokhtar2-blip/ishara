@@ -136,11 +136,10 @@ jobs:
             sleep 3
             adb exec-out screencap -p > shot-2-library-mini.png || true
             adb shell input tap 540 450
-            sleep 1
+            sleep 2
+            adb exec-out screencap -p > shot-2b-field.png || true
             adb shell input text "ong-one"
             sleep 3
-            adb shell input keyevent 111
-            sleep 2
             adb exec-out screencap -p > shot-3-search.png || true
             adb shell input keyevent 4
             sleep 3
