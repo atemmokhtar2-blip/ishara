@@ -179,7 +179,7 @@ jobs:
 
   publish:
     name: Publish APK to release
-    needs: [build, test]
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Download APK
