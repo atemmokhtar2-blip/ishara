@@ -18,6 +18,7 @@
     nowArtist: $('#nowArtist'),
     nowGenre: $('#nowGenre'),
     nowAlbum: $('#nowAlbum'),
+    coverMono: $('#coverMono'),
     upNext: $('#upNext'),
     tCur: $('#tCur'),
     tDur: $('#tDur'),
@@ -457,6 +458,7 @@
     el.nowArtist.textContent = t.artist || 'بدون فنان';
     el.nowGenre.textContent = t.genre || '';
     el.nowAlbum.textContent = t.album ? t.album : 'إشارة';
+    if (el.coverMono) el.coverMono.textContent = (String(t.title || 'إ').trim().charAt(0) || 'إ').toUpperCase();
     el.tDur.textContent = t.duration ? clock(t.duration) : '0:00';
     el.tCur.textContent = '0:00';
     setMediaSession(t);
