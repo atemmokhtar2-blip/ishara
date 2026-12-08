@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إشارة</title>
+<meta name="description" content="مشغّل موسيقى خاص: أغانيك على تليفونك، من غير نت.">
+<meta name="theme-color" content="#EFE9DD">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="إشارة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="library" class="screen screen--library">
+  <header class="topbar">
+    <div class="wordmark"><span class="wordmark__dot" aria-hidden="true"></span>إشارة</div>
+    <button id="importBtn" class="btn-text" type="button">ضيف أغاني</button>
+  </header>
+
+  <div class="ask">
+    <label class="ask__label" for="askInput">اسألني</label>
+    <form id="askForm" class="ask__form" autocomplete="off" role="search">
+      <input id="askInput" class="ask__input" type="text" inputmode="search" dir="auto" enterkeyhint="search"
+             placeholder="حاجة هادية للدراسة، أو اسم مغني" aria-label="اسألني عن أغنية">
+      <button id="askClear" class="ask__clear" type="button" aria-label="مسح" hidden>&times;</button>
+    </form>
+    <p id="askAnswer" class="ask__answer" hidden></p>
+  </div>
+
+  <div class="meta">
+    <span id="countLine">مفيش مقطوعات</span>
+    <span id="totalLine" class="meta__time"></span>
+  </div>
+
+  <ol id="trackList" class="list"></ol>
+
+  <div id="empty" class="empty">
+    <p class="empty__title">مفيش حاجة هنا لسه</p>
+    <p class="empty__body">اختار الأغاني اللي نزّلتها على تليفونك. هتتخزن هنا وتشتغل من غير نت، من غير حساب.</p>
+    <button id="emptyImport" class="btn-line" type="button">اختار ملفات صوتية</button>
+  </div>
+
+  <footer class="foot">
+    <button id="installBtn" class="btn-text btn-text--quiet" type="button" hidden>ثبّتها على الشاشة</button>
+    <span id="offlineNote" class="foot__note">بتشتغل من غير نت</span>
+  </footer>
+</section>
+
+<section id="now" class="screen screen--now" aria-hidden="true">
+  <header class="topbar topbar--now">
+    <button id="closeNow" class="icon-btn" type="button" aria-label="رجوع للمكتبة">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="nowAlbum" class="now__source"></div>
+    <div class="now__modes">
+      <button id="shuffleBtn" class="icon-btn icon-btn--mode" type="button" aria-label="عشوائي" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5l10 10H20"/><path d="M3 17h3.5l10-10H20"/><path d="M17.5 4.5L20 7l-2.5 2.5"/><path d="M17.5 14.5L20 17l-2.5 2.5"/></g></svg>
+      </button>
+      <button id="repeatBtn" class="icon-btn icon-btn--mode" type="button" aria-label="تكرار" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5A4.5 4.5 0 0 1 10.5 5H18"/><path d="M15.5 2.5L18 5l-2.5 2.5"/><path d="M18 14.5A4.5 4.5 0 0 1 13.5 19H6"/><path d="M8.5 21.5L6 19l2.5-2.5"/></g></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="now__head">
+    <h1 id="nowTitle" class="now__title"></h1>
+    <div class="now__by">
+      <span id="nowArtist" class="now__artist"></span>
+      <span id="nowGenre" class="now__genre"></span>
+    </div>
+  </div>
+
+  <div class="wave" id="waveWrap">
+    <canvas id="wave" class="wave__canvas"></canvas>
+    <div id="waveHit" class="wave__hit" role="slider" tabindex="0" aria-label="شريط التقدم"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  </div>
+
+  <div class="times">
+    <span id="tCur" class="times__t">0:00</span>
+    <span id="tDur" class="times__t">0:00</span>
+  </div>
+
+  <div class="transport">
+    <button id="prevBtn" class="icon-btn icon-btn--skip" type="button" aria-label="اللي قبله">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="currentColor"><path d="M18.5 5.2v13.6L8.6 12z"/><rect x="5" y="5.2" width="1.7" height="13.6" rx=".6"/></g></svg>
+    </button>
+    <button id="playBtn" class="play" type="button" aria-label="شغّل">
+      <svg id="playIcon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8.4 4.9v14.2L19 12z" fill="currentColor"/></svg>
+      <svg id="pauseIcon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" hidden><g fill="currentColor"><rect x="8" y="5" width="2.6" height="14" rx=".5"/><rect x="13.4" y="5" width="2.6" height="14" rx=".5"/></g></svg>
+    </button>
+    <button id="nextBtn" class="icon-btn icon-btn--skip" type="button" aria-label="اللي بعده">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="currentColor"><path d="M5.5 5.2v13.6L15.4 12z"/><rect x="17.3" y="5.2" width="1.7" height="13.6" rx=".6"/></g></svg>
+    </button>
+  </div>
+
+  <p id="upNext" class="upnext"></p>
+</section>
+
+<input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.flac,.opus,.webm" multiple hidden>
+<audio id="audio" preload="metadata"></audio>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="db.js"></script>
+<script src="tags.js"></script>
+<script src="nlp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
