@@ -81,17 +81,18 @@ jobs:
         run: |
           python3 - <<'PY'
           import wave, struct, math
-          for i, freq in enumerate([440, 660], start=1):
-              with wave.open(f'test-tone-{i}.wav', 'w') as w:
+          # 12 seconds each, named so a word from the middle of the title can be searched
+          for name, freq in [('alpha-song-one', 440), ('beta-track-two', 660)]:
+              with wave.open(f'{name}.wav', 'w') as w:
                   w.setnchannels(1)
                   w.setsampwidth(2)
                   w.setframerate(44100)
                   w.writeframes(b''.join(
                       struct.pack('<h', int(18000 * math.sin(2 * math.pi * freq * t / 44100)))
-                      for t in range(44100 * 4)
+                      for t in range(44100 * 12)
                   ))
           PY
-          ls -l test-tone-*.wav
+          ls -l alpha-song-one.wav beta-track-two.wav
 
       - name: Enable KVM
         run: |
@@ -110,11 +111,11 @@ jobs:
           emulator-boot-timeout: 900
           script: |
             set -e
-            adb push test-tone-1.wav /sdcard/Music/test-tone-1.wav
-            adb push test-tone-2.wav /sdcard/Music/test-tone-2.wav
+            adb push alpha-song-one.wav /sdcard/Music/alpha-song-one.wav
+            adb push beta-track-two.wav /sdcard/Music/beta-track-two.wav
             adb shell content call --uri content://media --method scan_volume --arg external_primary || true
-            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/test-tone-1.wav || true
-            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/test-tone-2.wav || true
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/alpha-song-one.wav || true
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/beta-track-two.wav || true
             sleep 5
             echo "--- media index ---"
             adb shell content query --uri content://media/external/audio/media --projection _id:title:duration > media-index.txt || true
@@ -123,12 +124,29 @@ jobs:
             adb shell pm grant com.atemmokhtar2.ishara android.permission.READ_MEDIA_AUDIO || true
             adb logcat -c
             adb shell am start -n com.atemmokhtar2.ishara/.MainActivity --ez autotest true
-            sleep 25
-            adb exec-out screencap -p > screenshot-library.png || true
+            sleep 12
+            adb exec-out screencap -p > shot-1-library.png || true
+            sleep 6
+            adb exec-out screencap -p > shot-2-search.png || true
+            sleep 8
+            adb exec-out screencap -p > shot-3-player.png || true
+            adb shell input keyevent 4
+            sleep 4
+            adb exec-out screencap -p > shot-4-library-mini.png || true
+            adb shell input keyevent 4
+            sleep 4
+            adb shell dumpsys activity activities | grep -m1 mResumedActivity > resumed-after-root-back.txt || true
+            cat resumed-after-root-back.txt
             adb logcat -d > logcat.txt
             echo "--- app logs ---"
-            grep -E "ISHARA_|Capacitor/Console" logcat.txt | tail -40 || true
-            COUNT=$(grep -o "ISHARA_LIBRARY_COUNT [0-9]*" logcat.txt | tail -1 | awk '{print $2}'); echo "library count: ${COUNT:-none}"; if [ "${COUNT:-0}" -ge 2 ] && grep -q "ISHARA_PLAY OK" logcat.txt; then echo "emulator test passed"; else echo "::error::the app did not list and play the two test songs"; exit 1; fi
+            grep -E "ISHARA_|IsharaBack" logcat.txt | tail -40 || true
+            COUNT=$(grep -o "ISHARA_LIBRARY_COUNT [0-9]*" logcat.txt | tail -1 | awk '{print $2}'); echo "library count: ${COUNT:-none}"; if [ "${COUNT:-0}" -lt 2 ]; then echo "::error::the app did not list the two test songs"; exit 1; fi
+            if ! grep -q "ISHARA_SEARCH_COUNT [1-9]" logcat.txt; then echo "::error::literal search returned nothing for a word inside the title"; exit 1; fi
+            if ! grep -q "ISHARA_PLAY OK" logcat.txt; then echo "::error::the app did not play a track"; exit 1; fi
+            if ! grep -q "IsharaBack handled=true" logcat.txt; then echo "::error::android back did not close the player"; exit 1; fi
+            if grep -q "IsharaBack handled=false" logcat.txt; then echo "root back exited the app as expected"; else echo "::error::root back did not leave the app"; exit 1; fi
+            if grep -q "com.atemmokhtar2.ishara/.MainActivity" resumed-after-root-back.txt; then echo "::error::the app was still in front after the root back press"; exit 1; fi
+            echo "emulator test passed"
 
       - name: Upload emulator evidence
         if: always()
@@ -137,8 +155,9 @@ jobs:
           name: emulator-evidence
           path: |
             logcat.txt
-            screenshot-library.png
             media-index.txt
+            resumed-after-root-back.txt
+            shot-*.png
 
   publish:
     name: Publish APK to release
@@ -157,10 +176,10 @@ jobs:
         run: |
           ls -l
           TAG=v1.0.0
-          NOTES="Debug-signed Android build of the Ishara offline music player. Auto-imports songs already on the device (MediaStore) after a one-time permission prompt, with the manual file picker as fallback. Built from commit $GITHUB_SHA on $GITHUB_REF_NAME and verified on an Android 14 emulator."
+          NOTES="Debug-signed Android build of the Ishara offline music player. Dark redesign, literal search, mini player with the playing row marked, Android back that closes what is open, short clips hidden by default, and songs imported from the device library after a one-time permission prompt. Built from commit $GITHUB_SHA on $GITHUB_REF_NAME and verified on an Android 14 emulator."
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "إشارة 1.1.0 (debug APK)" --notes "$NOTES"
+            gh release edit "$TAG" --title "إشارة 1.2.0 (debug APK)" --notes "$NOTES"
           else
-            gh release create "$TAG" --title "إشارة 1.1.0 (debug APK)" --notes "$NOTES"
+            gh release create "$TAG" --title "إشارة 1.2.0 (debug APK)" --notes "$NOTES"
           fi
           gh release upload "$TAG" ishara-debug.apk --clobber

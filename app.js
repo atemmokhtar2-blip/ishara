@@ -31,7 +31,15 @@
     repeat: $('#repeatBtn'),
     toast: $('#toast'),
     install: $('#installBtn'),
-    fileInput: $('#fileInput')
+    fileInput: $('#fileInput'),
+    mini: $('#miniPlayer'),
+    miniOpen: $('#miniOpen'),
+    miniTitle: $('#miniTitle'),
+    miniArtist: $('#miniArtist'),
+    miniPlay: $('#miniPlay'),
+    miniPlayIcon: $('#miniPlayIcon'),
+    miniPauseIcon: $('#miniPauseIcon'),
+    showAll: $('#showAllBtn')
   };
 
   var tracks = [];
@@ -47,6 +55,8 @@
   var toastTimer = null;
   var rafPending = false;
   var importing = false;
+  var showAll = false;
+  var SHORT = 5;
 
   var INK = '#14120F';
   var INK_DIM = 'rgba(20,18,15,.15)';
@@ -91,11 +101,19 @@
   }
 
   /* ---------------- library ---------------- */
+  function isShort(t) {
+    return !(t.duration > 0) || t.duration < SHORT;
+  }
+  function baseTracks() {
+    if (showAll) return tracks;
+    return tracks.filter(function (t) { return !isShort(t); });
+  }
   function visible() {
-    if (!viewIds) return tracks;
+    var rows = baseTracks();
+    if (!viewIds) return rows;
     var keep = {};
     viewIds.forEach(function (id) { keep[id] = 1; });
-    return tracks.filter(function (t) { return keep[t.id]; });
+    return rows.filter(function (t) { return keep[t.id]; });
   }
 
   function render() {
@@ -105,22 +123,30 @@
 
     rows.forEach(function (t, i) {
       var li = document.createElement('li');
-      li.className = 'row' + (t.id === currentId ? ' is-current' : '');
+      li.className = 'row row--in' + (t.id === currentId ? ' is-current' : '');
       li.dataset.id = t.id;
       li.setAttribute('role', 'button');
       li.tabIndex = 0;
+      li.style.animationDelay = Math.min(i, 14) * 24 + 'ms';
 
       var n = document.createElement('span');
       n.className = 'row__n';
-      n.textContent = String(i + 1).padStart(2, '0');
+      if (t.id === currentId) {
+        n.classList.add('row__eq');
+        n.innerHTML = '<i></i><i></i><i></i>';
+      } else {
+        n.textContent = String(i + 1).padStart(2, '0');
+      }
 
       var main = document.createElement('div');
       main.className = 'row__main';
       var title = document.createElement('div');
       title.className = 'row__t';
+      title.dir = 'auto';
       title.textContent = t.title || 'بدون اسم';
       var artist = document.createElement('div');
       artist.className = 'row__a';
+      artist.dir = 'auto';
       artist.textContent = [t.artist, t.album].filter(Boolean).join(' · ') || '—';
       main.appendChild(title);
       main.appendChild(artist);
@@ -141,16 +167,45 @@
     el.empty.hidden = has || importing;
     el.list.hidden = !has;
     var totalSec = rows.reduce(function (a, t) { return a + (t.duration || 0); }, 0);
+    var base = baseTracks().length;
     if (!has) {
       el.count.textContent = 'مفيش مقطوعات';
       el.total.textContent = '';
     } else if (viewIds) {
-      el.count.textContent = rows.length + ' من ' + plural(tracks.length, 'مقطوعة واحدة', 'مقطوعتين', 'مقطوعات', 'مقطوعة');
+      el.count.textContent = rows.length + ' من ' + plural(base, 'مقطوعة واحدة', 'مقطوعتين', 'مقطوعات', 'مقطوعة');
       el.total.textContent = clock(totalSec);
     } else {
-      el.count.textContent = plural(tracks.length, 'مقطوعة واحدة', 'مقطوعتين', 'مقطوعات', 'مقطوعة');
+      el.count.textContent = plural(base, 'مقطوعة واحدة', 'مقطوعتين', 'مقطوعات', 'مقطوعة');
       el.total.textContent = clock(totalSec);
     }
+    var hidden = tracks.length - base;
+    el.showAll.textContent = showAll ? 'المقاطع القصيرة ظاهرة' : (hidden > 0 ? 'كل الملفات +' + hidden : 'كل الملفات');
+    el.showAll.setAttribute('aria-pressed', showAll ? 'true' : 'false');
+    if (currentId) updateMini();
+  }
+
+  /* بحث حرفي: أي كلمة من العنوان أو الفنان، من غير تشكيل، عربي وإنجليزي */
+  function normAr(v) {
+    return String(v || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ئ/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function literalSearch(q) {
+    var nq = normAr(q);
+    if (!nq) return null;
+    var ids = [];
+    tracks.forEach(function (t) {
+      var hay = normAr([t.title, t.artist, t.album].filter(Boolean).join(' '));
+      if (hay.indexOf(nq) !== -1) ids.push(t.id);
+    });
+    return ids;
   }
 
   function markRows() {
@@ -186,17 +241,16 @@
       render();
       return;
     }
-    var res = NL.search(q, tracks);
-    viewIds = res.ids || [];
+    viewIds = literalSearch(q) || [];
     el.answer.hidden = false;
     el.answer.textContent = '';
-    if (res.label) {
+    if (viewIds.length) {
       var b = document.createElement('b');
-      b.textContent = res.label;
+      b.textContent = plural(viewIds.length, 'نتيجة واحدة', 'نتيجتين', 'نتايج', 'نتيجة');
       el.answer.appendChild(b);
-      el.answer.appendChild(document.createTextNode(' · ' + (res.note || '')));
+      el.answer.appendChild(document.createTextNode(' · ' + q));
     } else {
-      el.answer.textContent = res.note || '';
+      el.answer.textContent = 'مفيش أغنية فيها «' + q + '»';
     }
     render();
   }, 90);
@@ -437,6 +491,21 @@
     el.playIcon.toggleAttribute('hidden', isPlaying);
     el.pauseIcon.toggleAttribute('hidden', !isPlaying);
     el.playBtn.setAttribute('aria-label', isPlaying ? 'وقّف' : 'شغّل');
+    el.miniPlayIcon.toggleAttribute('hidden', isPlaying);
+    el.miniPauseIcon.toggleAttribute('hidden', !isPlaying);
+    el.miniPlay.setAttribute('aria-label', isPlaying ? 'وقّف' : 'شغّل');
+    el.mini.classList.toggle('is-playing', !!isPlaying);
+  }
+
+  function updateMini() {
+    var t = currentId ? byId(currentId) : null;
+    if (!t) { el.mini.hidden = true; return; }
+    el.mini.hidden = false;
+    el.miniTitle.textContent = t.title || 'بدون اسم';
+    el.miniTitle.dir = 'auto';
+    el.miniArtist.textContent = [t.artist, t.album].filter(Boolean).join(' · ') || '—';
+    el.miniArtist.dir = 'auto';
+    setPlayingIcon(!audio.paused && !audio.ended);
   }
 
   function openTrack(id, autoplay) {
@@ -472,7 +541,8 @@
       });
     }
     ensurePeaks(id).then(function () { if (currentId === id) drawWave(); });
-    markRows();
+    updateMini();
+    render();
     el.now.classList.add('is-open');
     el.now.setAttribute('aria-hidden', 'false');
     DB.meta('last', { id: id, pos: 0, at: Date.now() });
@@ -481,8 +551,34 @@
   function closeNow() {
     el.now.classList.remove('is-open');
     el.now.setAttribute('aria-hidden', 'true');
+    render();
   }
   $('#closeNow').addEventListener('click', closeNow);
+
+  el.miniOpen.addEventListener('click', function () {
+    if (!currentId) return;
+    el.now.classList.add('is-open');
+    el.now.setAttribute('aria-hidden', 'false');
+  });
+  el.miniPlay.addEventListener('click', function () {
+    if (!currentId) return;
+    if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+  });
+  el.showAll.addEventListener('click', function () {
+    showAll = !showAll;
+    viewIds = null;
+    render();
+    toast(showAll ? 'باعرض كل الملفات، حتى المقاطع القصيرة' : 'بخفي المقاطع اللي أقل من ٥ ثواني');
+  });
+
+  /* زر الرجوع في أندرويد: يقفل اللي مفتوح فوق، وبعدين يخرج من التطبيق من الجذر بس */
+  window.__isharaBack = function () {
+    if (el.now.classList.contains('is-open')) { closeNow(); return true; }
+    if (window.__isharaSheetClose && window.__isharaSheetClose()) return true;
+    if (el.ask.value) { el.ask.value = ''; onAsk(); return true; }
+    if (showAll) { showAll = false; render(); return true; }
+    return false;
+  };
 
   function step(dir) {
     var q = queueIds.length ? queueIds : tracks.map(function (t) { return t.id; });
@@ -665,6 +761,13 @@
         render();
         return tracks.length;
       });
-    }
+    },
+    search: function (q) {
+      el.ask.value = q;
+      onAsk();
+      return visible().length;
+    },
+    get visibleCount() { return visible().length; },
+    back: function () { return window.__isharaBack(); }
   };
 })();

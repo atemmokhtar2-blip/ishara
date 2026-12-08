@@ -146,9 +146,11 @@
         'border-radius:10px;padding:11px 20px;font:inherit;font-size:15px;';
 
       function done(v) {
+        global.__isharaSheetClose = null;
         if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
         resolve(v);
       }
+      global.__isharaSheetClose = function () { done(false); return true; };
       ok.addEventListener('click', function () { done(true); });
       no.addEventListener('click', function () { done(false); });
 
@@ -192,24 +194,42 @@
     }).catch(function () { /* تجاهل */ });
   });
 
+  /* تسلسل الاختبار على المحاكي: المكتبة، بعدين بحث، بعدين تشغيل */
   global.__isharaAutotest = function () {
     function run() {
-      var list = (global.__ishara && global.__ishara.tracks) || [];
+      var lib = global.__ishara;
+      var list = (lib && lib.tracks) || [];
       console.log('ISHARA_LIBRARY_COUNT ' + list.length);
+      console.log('ISHARA_VISIBLE_COUNT ' + (lib ? lib.visibleCount : -1));
       if (!list.length) { console.log('ISHARA_NO_TRACKS'); return; }
-      var first = list[0];
-      global.__ishara.open(first.id, true);
+
       setTimeout(function () {
-        var a = document.getElementById('audio');
-        var t = a ? a.currentTime : -1;
-        var d = a ? a.duration : NaN;
-        console.log('ISHARA_PLAY ' + (t > 0.5 ? 'OK' : 'FAIL') +
-          ' title=' + first.title +
-          ' currentTime=' + (a ? a.currentTime.toFixed(2) : 'n/a') +
-          ' duration=' + (isFinite(d) ? d.toFixed(2) : 'NaN') +
-          ' readyState=' + (a ? a.readyState : 'n/a') +
-          ' src=' + (a ? String(a.currentSrc || a.src).slice(0, 48) : 'n/a'));
-      }, 5000);
+        var n = lib.search('song');
+        var vis = (lib.tracks || []).filter(function (t) { return t.id && true; });
+        console.log('ISHARA_SEARCH_COUNT ' + n);
+        console.log('ISHARA_SEARCH_QUERY song -> ' + n + ' results of ' + vis.length);
+      }, 8000);
+
+      setTimeout(function () {
+        lib.search('');
+        var first = (lib.tracks || [])[0];
+        if (!first) { console.log('ISHARA_NO_TRACKS'); return; }
+        lib.open(first.id, true);
+        console.log('ISHARA_PLAYING_ROW ' + (first.title || ''));
+        setTimeout(function () {
+          var a = document.getElementById('audio');
+          var t = a ? a.currentTime : -1;
+          var d = a ? a.duration : NaN;
+          var mini = document.getElementById('miniPlayer');
+          console.log('ISHARA_PLAY ' + (t > 0.5 ? 'OK' : 'FAIL') +
+            ' title=' + first.title +
+            ' currentTime=' + (a ? a.currentTime.toFixed(2) : 'n/a') +
+            ' duration=' + (isFinite(d) ? d.toFixed(2) : 'NaN') +
+            ' readyState=' + (a ? a.readyState : 'n/a') +
+            ' miniVisible=' + (mini ? !mini.hidden : 'n/a') +
+            ' src=' + (a ? String(a.currentSrc || a.src).slice(0, 40) : 'n/a'));
+        }, 5000);
+      }, 14000);
     }
     var p = global.__isharaSyncPromise || Promise.resolve();
     p.then(run, run);

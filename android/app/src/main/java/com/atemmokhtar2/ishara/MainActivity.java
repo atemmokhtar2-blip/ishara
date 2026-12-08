@@ -3,6 +3,7 @@ package com.atemmokhtar2.ishara;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 import com.getcapacitor.BridgeActivity;
 
@@ -25,5 +26,29 @@ public class MainActivity extends BridgeActivity {
                 );
             }, 1500);
         }
+    }
+
+    /**
+     * زر الرجوع: لو فيه حاجة مفتوحة في الويب (مشغل أو شيت) تتقفل الأول،
+     * والخروج من التطبيق بيحصل من الجذر بس.
+     */
+    @Override
+    public void onBackPressed() {
+        if (getBridge() == null) {
+            exitApp();
+            return;
+        }
+        getBridge().eval(
+            "(function(){try{return window.__isharaBack?!!window.__isharaBack():false;}catch(e){return false;}})()",
+            value -> {
+                boolean handled = "true".equals(value);
+                Log.i("IsharaBack", "handled=" + handled + " value=" + value);
+                if (!handled) exitApp();
+            }
+        );
+    }
+
+    private void exitApp() {
+        super.onBackPressed();
     }
 }
