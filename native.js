@@ -216,10 +216,19 @@
       if (!list.length) { console.log('ISHARA_NO_TRACKS'); return; }
 
       setTimeout(function () {
-        var n = lib.search('song');
-        var vis = (lib.tracks || []).filter(function (t) { return t.id && true; });
-        console.log('ISHARA_SEARCH_COUNT ' + n);
-        console.log('ISHARA_SEARCH_QUERY song -> ' + n + ' results of ' + vis.length);
+        var total = lib.tracks.length;
+        var t0 = String(lib.tracks[0].title || '');
+        var at = Math.max(1, Math.floor(t0.length / 2));
+        var mid = t0.slice(at, at + 8).trim();
+        var a = lib.search(mid);
+        console.log('ISHARA_SEARCH_MIDPOS ' + t0.indexOf(mid));
+        console.log('ISHARA_SEARCH_COUNT ' + a);
+        console.log('ISHARA_SEARCH_MID "' + mid + '" -> ' + a + ' rows ' + lib.rows + ' of ' + total);
+        var b = lib.search('zzqxwv');
+        console.log('ISHARA_SEARCH_NONE_COUNT ' + b);
+        console.log('ISHARA_SEARCH_NONE -> ' + b + ' rows ' + lib.rows);
+        var c = lib.search('');
+        console.log('ISHARA_SEARCH_CLEARED -> ' + c + ' rows ' + lib.rows);
       }, 12000);
 
       setTimeout(function () {

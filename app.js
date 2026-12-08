@@ -58,9 +58,9 @@
   var showAll = false;
   var SHORT = 5;
 
-  var INK = '#14120F';
-  var INK_DIM = 'rgba(20,18,15,.15)';
-  var ACCENT = '#A63D2A';
+  var INK = '#F3EDE4';
+  var INK_DIM = 'rgba(243,237,228,.16)';
+  var ACCENT = '#E23A2F';
 
   /* ---------------- helpers ---------------- */
   function byId(id) {
@@ -231,7 +231,7 @@
   });
 
   /* ---------------- the ask line ---------------- */
-  var onAsk = debounce(function () {
+  function applyAsk() {
     var q = el.ask.value.trim();
     el.clear.hidden = !q;
     if (!q) {
@@ -253,7 +253,8 @@
       el.answer.textContent = 'مفيش أغنية فيها «' + q + '»';
     }
     render();
-  }, 90);
+  }
+  var onAsk = debounce(applyAsk);
 
   el.ask.addEventListener('input', onAsk);
   el.ask.addEventListener('search', onAsk);
@@ -436,7 +437,7 @@
       var bh = v * (h - 26);
       var x = (i + 0.5) * pitch;
       var played = (i + 0.5) / n <= prog;
-      ctx.fillStyle = played ? INK : INK_DIM;
+      ctx.fillStyle = played ? ACCENT : INK_DIM;
       ctx.fillRect(x - bw / 2, mid - bh / 2, bw, bh);
     }
   }
@@ -453,7 +454,7 @@
   /* ---------------- playback ---------------- */
   function updateNow(t) {
     el.nowTitle.textContent = t.title || 'بدون اسم';
-    el.nowArtist.textContent = t.artist || '—';
+    el.nowArtist.textContent = t.artist || 'بدون فنان';
     el.nowGenre.textContent = t.genre || '';
     el.nowAlbum.textContent = t.album ? t.album : 'إشارة';
     el.tDur.textContent = t.duration ? clock(t.duration) : '0:00';
@@ -764,9 +765,10 @@
     },
     search: function (q) {
       el.ask.value = q;
-      onAsk();
+      applyAsk();
       return visible().length;
     },
+    get rows() { return document.querySelectorAll('#list li').length; },
     get visibleCount() { return visible().length; },
     back: function () { return window.__isharaBack(); }
   };

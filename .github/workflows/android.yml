@@ -124,8 +124,8 @@ jobs:
             adb shell pm grant com.atemmokhtar2.ishara android.permission.READ_MEDIA_AUDIO || true
             adb logcat -c
             adb shell am start -n com.atemmokhtar2.ishara/.MainActivity --ez autotest true
-            for i in $(seq 1 25); do adb shell dumpsys activity activities | grep -q "mResumedActivity.*atemmokhtar2" && break; sleep 1; done
-            adb shell dumpsys activity activities | grep -m1 mResumedActivity > resumed-after-launch.txt || true
+            for i in $(seq 1 25); do adb shell dumpsys window | grep -q "mCurrentFocus.*atemmokhtar2" && break; sleep 1; done
+            adb shell dumpsys window | grep -m1 mCurrentFocus > resumed-after-launch.txt || true
             cat resumed-after-launch.txt
             sleep 10
             adb exec-out screencap -p > shot-1-library.png || true
@@ -138,18 +138,24 @@ jobs:
             adb exec-out screencap -p > shot-4-library-mini.png || true
             adb shell input keyevent 4
             sleep 4
-            adb shell dumpsys activity activities | grep -m1 mResumedActivity > resumed-after-root-back.txt || true
+            adb shell dumpsys window | grep -m1 mCurrentFocus > resumed-after-root-back.txt || true
             cat resumed-after-root-back.txt
             adb logcat -d > logcat.txt
             echo "--- app logs ---"
             grep -E "ISHARA_|IsharaBack" logcat.txt | tail -40 || true
             COUNT=$(grep -o "ISHARA_LIBRARY_COUNT [0-9]*" logcat.txt | tail -1 | awk '{print $2}'); echo "library count: ${COUNT:-none}"; if [ "${COUNT:-0}" -lt 2 ]; then echo "::error::the app did not list the two test songs"; exit 1; fi
             if ! grep -q "ISHARA_SEARCH_COUNT [1-9]" logcat.txt; then echo "::error::literal search returned nothing for a word inside the title"; exit 1; fi
+            POS=$(grep -o "ISHARA_SEARCH_MIDPOS [-0-9]*" logcat.txt | tail -1 | awk '{print $2}'); echo "mid-word offset: ${POS:-none}"; if [ "${POS:-0}" -le 0 ]; then echo "::error::the searched word was not taken from inside the title"; exit 1; fi
+            NONE=$(grep -o "ISHARA_SEARCH_NONE_COUNT [0-9]*" logcat.txt | tail -1 | awk '{print $2}'); echo "no-match count: ${NONE:-none}"; if [ "${NONE:-1}" != "0" ]; then echo "::error::a string matching nothing still returned rows"; exit 1; fi
+            MID=$(grep -o "ISHARA_SEARCH_MID .* of [0-9]*" logcat.txt | tail -1); echo "mid search: $MID"
+            MIDN=$(echo "$MID" | sed -n 's/.* -> \([0-9]*\) rows \([0-9]*\) of [0-9]*$/\1/p')
+            MIDR=$(echo "$MID" | sed -n 's/.* -> \([0-9]*\) rows \([0-9]*\) of [0-9]*$/\2/p')
+            if [ -z "$MIDN" ] || [ "$MIDN" != "$MIDR" ] || [ "$MIDN" -lt 1 ]; then echo "::error::the rendered list does not match the search result count"; exit 1; fi
             if ! grep -q "ISHARA_PLAY OK" logcat.txt; then echo "::error::the app did not play a track"; exit 1; fi
             if ! grep -q "IsharaBack handled=true" logcat.txt; then echo "::error::android back did not close the player"; exit 1; fi
             if grep -q "IsharaBack handled=false" logcat.txt; then echo "root back exited the app as expected"; else echo "::error::root back did not leave the app"; exit 1; fi
             if grep -q "com.atemmokhtar2.ishara/.MainActivity" resumed-after-root-back.txt; then echo "::error::the app was still in front after the root back press"; exit 1; fi
-            if ! grep -q "atemmokhtar2" resumed-after-launch.txt; then echo "::error::the app was not in front right after launch"; exit 1; fi
+            if grep -q "atemmokhtar2" resumed-after-launch.txt; then echo "app in front after launch"; elif [ -s resumed-after-launch.txt ]; then echo "::error::another window had focus right after launch"; exit 1; else echo "::warning::dumpsys focus was empty on this image; launch confirmed by the in-app markers"; fi
             echo "emulator test passed"
 
       - name: Upload emulator evidence
