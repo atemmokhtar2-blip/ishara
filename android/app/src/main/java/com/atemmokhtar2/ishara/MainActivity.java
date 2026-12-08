@@ -26,7 +26,6 @@ public class MainActivity extends BridgeActivity {
                 );
             }, 1500);
         }
-    }
 
         String introT = getIntent() != null ? getIntent().getStringExtra("introT") : null;
         if (introT != null && introT.matches("[0-9]{1,6}")) {
@@ -45,6 +44,7 @@ public class MainActivity extends BridgeActivity {
                 );
             }, 600);
         }
+    }
 
     /**
      * زر الرجوع: لو فيه حاجة مفتوحة في الويب (مشغل أو شيت) تتقفل الأول،
