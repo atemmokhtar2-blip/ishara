@@ -9,6 +9,7 @@ const files = [
   'tags.js',
   'nlp.js',
   'native.js', 'intro-gl.js',
+  'anime.jpg',
   'sw.js',
   'manifest.webmanifest',
   'icon.svg',

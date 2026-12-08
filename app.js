@@ -728,7 +728,7 @@
     try { introSeen = localStorage.getItem('isharaIntroSeen') === '1'; } catch (e) {}
     if (introSeen) introEl.classList.add('is-short');
     console.log('ISHARA_INTRO ' + (introSeen ? 'short' : 'full'));
-    setTimeout(endIntro, introSeen ? 1150 : 3700);
+    setTimeout(endIntro, introSeen ? 1150 : 4000);
     introEl.addEventListener('pointerdown', endIntro);
   }
 
