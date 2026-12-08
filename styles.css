@@ -310,17 +310,25 @@ h1{margin:0;font-weight:400}
 }
 .intro.is-out{opacity:0;pointer-events:none}
 .intro__stage{display:grid;justify-items:center;gap:10px;transform:translateZ(0)}
-.intro__art{width:min(72vw,300px);height:auto;display:block;overflow:visible}
+.intro__art{width:min(86vw,380px);height:auto;display:block;overflow:visible}
 .intro__art .s{
   fill:none;stroke:var(--bone);stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:1;stroke-dashoffset:1;
   animation:introDraw var(--dur,600ms) cubic-bezier(.25,.7,.3,1) forwards;
   animation-delay:var(--d,0ms);
 }
-.intro__art .ember{stroke:var(--ember)}
-.intro__art .dim{stroke:rgba(243,237,228,.4)}
-.intro__art .wash{stroke:none;fill:url(#introHair);opacity:0;animation:introFill .9s ease forwards;animation-delay:2500ms}
-.intro__art .irisFill{stroke:none;fill:var(--ember);opacity:0;animation:introFill .7s ease forwards;animation-delay:2400ms}
+.intro__art .s.ember{stroke:var(--ember)}
+.intro__art .s.dim{stroke:rgba(243,237,228,.38)}
+.intro__art .s.lash{stroke:#F3EDE4}
+.intro__art .f{stroke:none;opacity:0;animation:introFill .7s ease forwards;animation-delay:var(--d,0ms)}
+.intro__art .f.wash{fill:url(#introHair)}
+.intro__art .f.hair{fill:#190a11}
+.intro__art .f.facewash{fill:url(#introFace)}
+.intro__art .f.iris{fill:url(#introIris)}
+.intro__art .f.pupil{fill:#100509}
+.intro__art .f.horn{fill:url(#introHorn)}
+.intro__art .f.hi{fill:#F6F1E9}
+.intro__art .f.hi2{fill:#F6F1E9}
 .intro__rule{
   width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--ember),transparent);
   opacity:0;animation:introFill .6s ease forwards;animation-delay:3050ms;
@@ -337,7 +345,7 @@ h1{margin:0;font-weight:400}
 .intro.is-short .intro__title{animation-delay:120ms}
 .intro.is-short .intro__rule{animation-delay:240ms}
 @media (prefers-reduced-motion:reduce){
-  .intro__art .s,.intro__art .wash,.intro__art .irisFill,.intro__title,.intro__rule{
+  .intro__art .s,.intro__art .f,.intro__title,.intro__rule{
     animation-duration:1ms !important;animation-delay:0ms !important;
   }
   .intro__art .s{stroke-dashoffset:0}

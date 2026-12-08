@@ -22,72 +22,88 @@
   <div class="intro__stage">
     <svg class="intro__art" viewBox="0 0 360 480" role="img" aria-label="إشارة">
       <defs>
+        <linearGradient id="introHorn" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#3A0C12"/>
+          <stop offset=".55" stop-color="#8E1E2A"/>
+          <stop offset="1" stop-color="#FF6A4A"/>
+        </linearGradient>
         <linearGradient id="introHair" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#E23A2F" stop-opacity=".30"/>
-          <stop offset=".55" stop-color="#E23A2F" stop-opacity=".10"/>
+          <stop offset="0" stop-color="#E23A2F" stop-opacity=".34"/>
+          <stop offset=".5" stop-color="#8E1E2A" stop-opacity=".18"/>
           <stop offset="1" stop-color="#E23A2F" stop-opacity="0"/>
         </linearGradient>
+        <radialGradient id="introIris" cx=".4" cy=".35" r=".8">
+          <stop offset="0" stop-color="#FF8A5C"/>
+          <stop offset=".55" stop-color="#E23A2F"/>
+          <stop offset="1" stop-color="#6E0F16"/>
+        </radialGradient>
+        <linearGradient id="introFace" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F3EDE4" stop-opacity=".10"/>
+          <stop offset="1" stop-color="#F3EDE4" stop-opacity="0"/>
+        </linearGradient>
       </defs>
-
-      <circle class="s dim thin" pathLength="1" cx="180" cy="228" r="150" style="--d:0ms;--dur:900ms"/>
-      <circle class="s dim thin" pathLength="1" cx="180" cy="228" r="132" style="--d:80ms;--dur:1100ms"/>
-
-      <path class="s wash" d="M84 408 C68 344 70 262 92 200 C112 142 148 110 180 108 C212 106 250 140 268 198 C288 258 292 344 276 408 C250 396 214 390 180 390 C146 390 110 396 84 408 Z"/>
-
-      <path class="s" pathLength="1" style="--d:120ms;--dur:900ms" stroke-width="1.25"
-        d="M84 408 C68 344 70 262 92 200 C112 142 148 110 180 108 C212 106 250 140 268 198 C288 258 292 344 276 408"/>
-      <path class="s" pathLength="1" style="--d:520ms;--dur:700ms" stroke-width="1.15"
-        d="M100 216 C108 178 116 158 126 146 L140 194 L154 148 L168 192 L182 140 L198 188 L212 146 L228 194 L244 152 L258 216"/>
-      <path class="s" pathLength="1" style="--d:760ms;--dur:520ms" stroke-width="1.35"
-        d="M128 194 C126 248 148 296 180 306 C212 296 234 248 232 194"/>
-      <path class="s" pathLength="1" style="--d:1000ms;--dur:260ms" stroke-width="1.1"
-        d="M132 198 C142 190 160 189 170 194"/>
-      <path class="s" pathLength="1" style="--d:1040ms;--dur:260ms" stroke-width="1.1"
-        d="M228 198 C218 190 200 189 190 194"/>
-      <path class="s thick" pathLength="1" style="--d:1080ms;--dur:380ms" stroke-width="1.6"
-        d="M134 218 C142 205 164 204 172 216"/>
-      <path class="s" pathLength="1" style="--d:1240ms;--dur:300ms" stroke-width=".85"
-        d="M135 221 C144 232 162 232 172 220"/>
-      <circle class="s irisFill" cx="152" cy="219" r="7.4"/>
-      <circle class="s" pathLength="1" cx="152" cy="219" r="7.4" style="--d:1320ms;--dur:420ms" stroke-width="1.2"/>
-      <circle class="s ember" pathLength="1" cx="152" cy="219" r="3.1" style="--d:1420ms;--dur:260ms" stroke-width="1"/>
-      <circle class="s" pathLength="1" cx="149" cy="215.5" r="1.9" style="--d:1520ms;--dur:200ms" stroke-width=".9"/>
-      <path class="s thick" pathLength="1" style="--d:1120ms;--dur:380ms" stroke-width="1.6"
-        d="M188 216 C196 204 218 205 226 218"/>
-      <path class="s" pathLength="1" style="--d:1280ms;--dur:300ms" stroke-width=".85"
-        d="M188 220 C198 232 216 232 225 221"/>
-      <circle class="s irisFill" cx="208" cy="219" r="7.4"/>
-      <circle class="s" pathLength="1" cx="208" cy="219" r="7.4" style="--d:1360ms;--dur:420ms" stroke-width="1.2"/>
-      <circle class="s ember" pathLength="1" cx="208" cy="219" r="3.1" style="--d:1460ms;--dur:260ms" stroke-width="1"/>
-      <circle class="s" pathLength="1" cx="205" cy="215.5" r="1.9" style="--d:1560ms;--dur:200ms" stroke-width=".9"/>
-      <path class="s" pathLength="1" style="--d:1620ms;--dur:240ms" stroke-width=".95"
-        d="M180 238 C176 248 178 253 184 253"/>
-      <path class="s" pathLength="1" style="--d:1700ms;--dur:300ms" stroke-width="1.05"
-        d="M168 272 C176 278 186 278 194 272"/>
-      <path class="s" pathLength="1" style="--d:1780ms;--dur:220ms" stroke-width="1"
-        d="M158 304 L158 334"/>
-      <path class="s" pathLength="1" style="--d:1800ms;--dur:220ms" stroke-width="1"
-        d="M202 304 L202 334"/>
-      <path class="s" pathLength="1" style="--d:1860ms;--dur:320ms" stroke-width="1.15"
-        d="M158 334 L180 362 L202 334"/>
-      <path class="s" pathLength="1" style="--d:1940ms;--dur:520ms" stroke-width="1.2"
-        d="M158 336 C132 342 106 354 92 378"/>
-      <path class="s" pathLength="1" style="--d:1980ms;--dur:520ms" stroke-width="1.2"
-        d="M202 336 C228 342 254 354 268 378"/>
-      <path class="s dim" pathLength="1" style="--d:2100ms;--dur:700ms" stroke-width="1.05"
-        d="M128 150 C118 220 124 290 140 340"/>
-      <path class="s dim" pathLength="1" style="--d:2160ms;--dur:700ms" stroke-width="1.05"
-        d="M232 150 C242 220 236 290 220 340"/>
-      <path class="s dim" pathLength="1" style="--d:2300ms;--dur:420ms" stroke-width=".8"
-        d="M146 132 C156 160 166 176 176 186"/>
-      <path class="s ember" pathLength="1" style="--d:2500ms;--dur:460ms" stroke-width="1.1"
-        d="M232 236 L235.4 245.6 L245 249 L235.4 252.4 L232 262 L228.6 252.4 L219 249 L228.6 245.6 Z"/>
+      <g transform="translate(-10.8 -14) scale(1.06)">
+      <circle class="s dim thin" pathLength="1" cx="180" cy="224" r="152" style="--d:0ms;--dur:900ms"/>
+      <circle class="s dim thin" pathLength="1" cx="180" cy="224" r="134" style="--d:90ms;--dur:1100ms"/>
+      <path class="s ember" pathLength="1" style="--d:60ms;--dur:520ms" stroke-width="1.15" d="M140 98 C128 74 130 54 144 40 C148 58 152 78 154 98"/>
+      <path class="s ember" pathLength="1" style="--d:110ms;--dur:520ms" stroke-width="1.15" d="M220 98 C232 74 230 54 216 40 C212 58 208 78 206 98"/>
+      <path class="s " pathLength="1" style="--d:120ms;--dur:950ms" stroke-width="1.3" d="M180 40 C118 40 86 88 86 158 C86 238 98 306 106 360 L128 350 C120 296 118 244 122 202 C140 178 160 166 180 164 C200 166 220 178 238 202 C242 244 240 296 232 350 L254 360 C262 306 274 238 274 158 C274 88 242 40 180 40 Z"/>
+      <path class="s " pathLength="1" style="--d:720ms;--dur:560ms" stroke-width="1.35" d="M124 172 C120 214 128 250 140 274 C152 292 166 304 180 308 C194 304 208 292 220 274 C232 250 240 214 236 172"/>
+      <path class="s " pathLength="1" style="--d:900ms;--dur:520ms" stroke-width="1.15" d="M124 206 C130 158 148 128 172 116 L162 206 Z"/>
+      <path class="s " pathLength="1" style="--d:980ms;--dur:520ms" stroke-width="1.15" d="M156 206 C162 160 174 132 196 120 L186 206 Z"/>
+      <path class="s " pathLength="1" style="--d:1050ms;--dur:520ms" stroke-width="1.15" d="M184 206 C192 162 206 136 228 126 L218 206 Z"/>
+      <path class="s " pathLength="1" style="--d:1120ms;--dur:500ms" stroke-width="1.15" d="M212 206 C220 168 234 146 252 138 L244 206 Z"/>
+      <path class="s " pathLength="1" style="--d:1180ms;--dur:260ms" stroke-width="1.2" d="M124 186 C136 176 158 174 172 181"/>
+      <path class="s " pathLength="1" style="--d:1210ms;--dur:260ms" stroke-width="1.2" d="M236 186 C224 176 202 174 188 181"/>
+      <path class="s lash" pathLength="1" style="--d:1260ms;--dur:400ms" stroke-width="3.2" d="M124 204 C132 188 160 184 174 198"/>
+      <path class="s lash" pathLength="1" style="--d:1330ms;--dur:200ms" stroke-width="1.6" d="M121 199 C118 193 117 189 118 185"/>
+      <path class="s " pathLength="1" style="--d:1400ms;--dur:320ms" stroke-width="1.0" d="M128 216 C136 238 162 242 174 212"/>
+      <path class="s lash" pathLength="1" style="--d:1300ms;--dur:400ms" stroke-width="3.2" d="M236 204 C228 188 200 184 186 198"/>
+      <path class="s lash" pathLength="1" style="--d:1360ms;--dur:200ms" stroke-width="1.6" d="M239 199 C242 193 243 189 242 185"/>
+      <path class="s " pathLength="1" style="--d:1440ms;--dur:320ms" stroke-width="1.0" d="M232 216 C224 238 198 242 186 212"/>
+      <path class="s " pathLength="1" style="--d:1800ms;--dur:240ms" stroke-width="0.85" d="M177 248 C173 254 175 259 181 259"/>
+      <path class="s " pathLength="1" style="--d:1860ms;--dur:300ms" stroke-width="1.1" d="M166 278 C176 286 190 284 198 276"/>
+      <path class="s dim" pathLength="1" style="--d:1920ms;--dur:260ms" stroke-width="0.7" d="M172 285 C178 289 184 289 189 286"/>
+      <path class="s " pathLength="1" style="--d:1960ms;--dur:220ms" stroke-width="0.9" d="M190 280 L193 287 L196 279"/>
+      <path class="s " pathLength="1" style="--d:1960ms;--dur:220ms" stroke-width="1.0" d="M160 300 L160 326"/>
+      <path class="s " pathLength="1" style="--d:1975ms;--dur:220ms" stroke-width="1.0" d="M200 300 L200 326"/>
+      <path class="s " pathLength="1" style="--d:2020ms;--dur:320ms" stroke-width="1.15" d="M160 326 L180 356 L200 326"/>
+      <path class="s " pathLength="1" style="--d:2080ms;--dur:520ms" stroke-width="1.2" d="M160 326 C130 332 102 350 90 384"/>
+      <path class="s " pathLength="1" style="--d:2110ms;--dur:520ms" stroke-width="1.2" d="M200 326 C230 332 258 350 270 384"/>
+      <path class="s " pathLength="1" style="--d:2200ms;--dur:560ms" stroke-width="1.1" d="M90 384 C112 398 144 408 180 408 C216 408 248 398 270 384"/>
+      <path class="s dim" pathLength="1" style="--d:2320ms;--dur:380ms" stroke-width="0.8" d="M138 346 C146 364 160 378 180 384"/>
+      <path class="s dim" pathLength="1" style="--d:2340ms;--dur:380ms" stroke-width="0.8" d="M222 346 C214 364 200 378 180 384"/>
+      <path class="s dim" pathLength="1" style="--d:2140ms;--dur:720ms" stroke-width="1.05" d="M126 150 C114 226 120 300 136 352"/>
+      <path class="s dim" pathLength="1" style="--d:2170ms;--dur:720ms" stroke-width="1.05" d="M234 150 C246 226 240 300 224 352"/>
+      <path class="s dim" pathLength="1" style="--d:2400ms;--dur:420ms" stroke-width="0.75" d="M148 128 C136 176 132 224 132 258"/>
+      <path class="s ember" pathLength="1" style="--d:2520ms;--dur:420ms" stroke-width="1.1" d="M180 344 L188 354 L180 364 L172 354 Z"/>
+      <path class="s ember" pathLength="1" style="--d:2600ms;--dur:460ms" stroke-width="1.1" d="M250 232 L253.4 241.6 L263 245 L253.4 248.4 L250 258 L246.6 248.4 L237 245 L246.6 241.6 Z"/>
+      <path class="f horn" style="--d:380ms" d="M140 98 C128 74 130 54 144 40 C148 58 152 78 154 98 Z"/>
+      <path class="f horn" style="--d:400ms" d="M220 98 C232 74 230 54 216 40 C212 58 208 78 206 98 Z"/>
+      <path class="f wash" style="--d:2500ms" d="M180 40 C118 40 86 88 86 158 C86 238 98 306 106 360 L128 350 C120 296 118 244 122 202 C140 178 160 166 180 164 C200 166 220 178 238 202 C242 244 240 296 232 350 L254 360 C262 306 274 238 274 158 C274 88 242 40 180 40 Z"/>
+      <path class="f facewash" style="--d:1250ms" d="M124 172 C120 214 128 250 140 274 C152 292 166 304 180 308 C194 304 208 292 220 274 C232 250 240 214 236 172 C238 226 220 296 180 314 C140 296 122 226 124 172 Z"/>
+      <path class="f hair" style="--d:1320ms" d="M124 206 C130 158 148 128 172 116 L162 206 Z"/>
+      <path class="f hair" style="--d:1400ms" d="M156 206 C162 160 174 132 196 120 L186 206 Z"/>
+      <path class="f hair" style="--d:1470ms" d="M184 206 C192 162 206 136 228 126 L218 206 Z"/>
+      <path class="f hair" style="--d:1540ms" d="M212 206 C220 168 234 146 252 138 L244 206 Z"/>
+      <ellipse class="f sclera" cx="150" cy="214" rx="15.5" ry="9.5" style="--d:1440ms"/>
+      <ellipse class="f sclera" cx="150" cy="214" rx="16" ry="9.5" style="--d:1430ms"/>
+      <ellipse class="f iris" cx="150" cy="214" rx="13" ry="15" style="--d:1500ms"/>
+      <ellipse class="f sclera" cx="210" cy="214" rx="15.5" ry="9.5" style="--d:1470ms"/>
+      <ellipse class="f sclera" cx="210" cy="214" rx="16" ry="9.5" style="--d:1460ms"/>
+      <ellipse class="f iris" cx="210" cy="214" rx="13" ry="15" style="--d:1540ms"/>
+      <ellipse class="f pupil" cx="150" cy="216" rx="6" ry="8.5" style="--d:1620ms"/>
+      <ellipse class="f pupil" cx="210" cy="216" rx="6" ry="8.5" style="--d:1640ms"/>
+      <circle class="f hi" cx="143" cy="205" r="4.4" style="--d:1700ms"/>
+      <circle class="f hi" cx="203" cy="205" r="4.4" style="--d:1720ms"/>
+      <circle class="f hi2" cx="157" cy="224" r="2" style="--d:1760ms"/>
+      <circle class="f hi2" cx="217" cy="224" r="2" style="--d:1770ms"/>
+      </g>
     </svg>
     <span class="intro__rule"></span>
     <span class="intro__title">إشارة</span>
   </div>
 </div>
-
 <script>
 (function () {
   var el = document.getElementById('intro');
