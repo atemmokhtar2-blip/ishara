@@ -768,7 +768,7 @@
       applyAsk();
       return visible().length;
     },
-    get rows() { return document.querySelectorAll('#list li').length; },
+    get rows() { return el.list ? el.list.children.length : -1; },
     get visibleCount() { return visible().length; },
     back: function () { return window.__isharaBack(); }
   };
