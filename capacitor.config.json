@@ -1,0 +1,11 @@
+{
+  "appId": "com.atemmokhtar2.ishara",
+  "appName": "إشارة",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
