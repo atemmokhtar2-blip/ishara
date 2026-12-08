@@ -127,13 +127,15 @@ jobs:
             adb shell pm grant com.atemmokhtar2.ishara android.permission.READ_MEDIA_AUDIO || true
             adb logcat -c
             adb shell am start -n com.atemmokhtar2.ishara/.MainActivity --ez autotest true
-            sleep 1
+            sleep 2
             adb exec-out screencap -p > shot-intro-1.png || true
             adb exec-out screencap -p > shot-intro-2.png || true
             adb exec-out screencap -p > shot-intro-3.png || true
             adb exec-out screencap -p > shot-intro-4.png || true
             adb exec-out screencap -p > shot-intro-5.png || true
             adb exec-out screencap -p > shot-intro-6.png || true
+            adb exec-out screencap -p > shot-intro-7.png || true
+            adb exec-out screencap -p > shot-intro-8.png || true
             for i in $(seq 1 25); do adb shell dumpsys window | grep -q "mCurrentFocus.*atemmokhtar2" && break; sleep 1; done
             adb shell dumpsys window | grep -m1 mCurrentFocus > resumed-after-launch.txt || true
             cat resumed-after-launch.txt
