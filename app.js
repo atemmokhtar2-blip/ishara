@@ -714,6 +714,7 @@
     if (!introEl || introOver) return;
     introOver = true;
     introEl.classList.add('is-out');
+    try { window.dispatchEvent(new Event('ishara:intro-end')); } catch (e) {}
     try { localStorage.setItem('isharaIntroSeen', '1'); } catch (e) {}
     setTimeout(function () {
       if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl);
@@ -727,7 +728,7 @@
     try { introSeen = localStorage.getItem('isharaIntroSeen') === '1'; } catch (e) {}
     if (introSeen) introEl.classList.add('is-short');
     console.log('ISHARA_INTRO ' + (introSeen ? 'short' : 'full'));
-    setTimeout(endIntro, introSeen ? 1150 : 3400);
+    setTimeout(endIntro, introSeen ? 1150 : 3700);
     introEl.addEventListener('pointerdown', endIntro);
   }
 

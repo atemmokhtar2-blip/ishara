@@ -302,64 +302,67 @@ h1{margin:0;font-weight:400}
 .foot .btn-ghost{padding:12px 2px}
 
 
-/* ---------- intro: الشكل بيتبني ككتل مش خطوط ---------- */
+/* ---------- intro: جمرات بتنوّر الشكل ---------- */
 .intro{
   position:fixed;inset:0;z-index:60;display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 42%,#100a12 0%,#07060A 60%,#040307 100%);
+  background:radial-gradient(circle at 50% 44%,#0E0810 0%,#07060A 58%,#040307 100%);
   transition:opacity .5s var(--ease);contain:strict;overflow:hidden;
 }
 .intro.is-out{opacity:0;pointer-events:none}
-.intro__stage{display:grid;justify-items:center;gap:10px;transform:translateZ(0)}
-.intro__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.intro__art{width:min(86vw,380px);height:auto;display:block;overflow:visible}
-.intro__art .frm{
-  opacity:0;transform:translate3d(0,10px,0) scale(.94);
-  transform-box:fill-box;transform-origin:center;
-  animation:introForm .78s cubic-bezier(.2,.7,.3,1) forwards;
-  animation-delay:var(--d,0ms);
+.intro__gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;
+  animation:introParticles 2.1s linear forwards}
+@keyframes introParticles{0%,84%{opacity:1}100%{opacity:0}}
+.intro__stage{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;transform:translateZ(0)}
+.intro__art{width:min(94vw,420px);height:auto;display:block;overflow:visible}
+.intro__field{opacity:0;animation:introFadeIn 1.1s ease forwards}
+.intro__fig{opacity:0;transform:translate3d(0,8px,0) scale(.97);transform-origin:50% 62%;
+  animation:introFigure .9s cubic-bezier(.2,.7,.3,1) 1.35s forwards}
+@keyframes introFigure{to{opacity:1;transform:none}}
+@keyframes introFadeIn{to{opacity:1}}
+.intro__eye,.intro__eyeBloom,.intro__eyeCore{opacity:0;transform-box:fill-box;transform-origin:center}
+.intro__eyeBloom{animation:introBloom .7s ease-out 1.95s forwards}
+@keyframes introBloom{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1.35)}}
+.intro__eye{animation:introEye .34s cubic-bezier(.2,.9,.2,1) 2.02s forwards}
+@keyframes introEye{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.intro__eyeCore{animation:introEye .2s ease-out 2.16s forwards}
+.intro__wave{
+  position:absolute;left:50%;top:46%;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;
+  border-radius:50%;border:1.5px solid rgba(255,120,80,.85);opacity:0;z-index:3;
+  box-shadow:0 0 40px rgba(226,58,47,.45) inset,0 0 40px rgba(226,58,47,.35);
+  animation:introWave .62s cubic-bezier(.15,.7,.25,1) 2.26s forwards;
 }
-@keyframes introForm{to{opacity:var(--o,1);transform:none}}
-.intro__art .glow{fill:url(#gGlow);animation:introGlow 1.4s ease forwards;animation-delay:var(--d,0ms)}
-@keyframes introGlow{from{opacity:0}to{opacity:1}}
-.intro__art .hairback{fill:url(#gHair)}
-.intro__art .neck,.intro__art .shoulders{fill:url(#gBody)}
-.intro__art .face{fill:url(#gFace)}
-.intro__art .shad,.intro__art .shad2{fill:url(#gShad);--o:.9}
-.intro__art .shad3{fill:#08040A;--o:.55}
-.intro__art .fr{fill:url(#gHairFr)}
-.intro__art .frlit{fill:none;stroke:#FFB08A;stroke-width:1.1;opacity:0;--o:.42;stroke-linecap:round}
-.intro__art .socket{fill:url(#gSocket);--o:.85}
-.intro__art .sclera{fill:#E8DFD4;--o:.92}
-.intro__art .iris{fill:url(#gIris)}
-.intro__art .pupil{fill:#0E0509}
-.intro__art .spec{fill:#FFF6EE}
-.intro__art .spec2{fill:#FFD9C0;--o:.85}
-.intro__art .lid{fill:#0B0509;--o:.7}
-.intro__art .brow{fill:#160A11}
-.intro__art .mouth{fill:#2A0A10}
-.intro__art .fang{fill:#F3EDE4}
-.intro__art .rim{fill:url(#gRim);--o:.85}
-.intro__art .rim2{fill:url(#gRim);--o:.5}
-.intro__art .pend{fill:#E23A2F}
-.intro__art .spark{fill:#FF6A4A}
+@keyframes introWave{0%{opacity:.95;transform:scale(.16)}70%{opacity:.35}100%{opacity:0;transform:scale(2.9)}}
+.intro__flash{
+  position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 46%,rgba(255,214,178,.9) 0%,rgba(226,58,47,.35) 34%,rgba(226,58,47,0) 62%);
+  animation:introFlash .42s ease-out 2.3s forwards;
+}
+@keyframes introFlash{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
 .intro__rule{
   width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--ember),transparent);
-  opacity:0;animation:introFill .6s ease forwards;animation-delay:2200ms;
+  opacity:0;transform:scaleX(.2);animation:introRule .5s cubic-bezier(.2,.8,.2,1) 2.52s forwards;
 }
+@keyframes introRule{to{opacity:1;transform:scaleX(1)}}
 .intro__title{
-  font-family:var(--display);font-size:27px;letter-spacing:.24em;color:var(--bone);
-  opacity:0;transform:translate3d(0,7px,0);
-  animation:introTitle .7s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:2100ms;
+  font-family:var(--display);font-size:31px;letter-spacing:.3em;color:var(--bone);
+  opacity:0;transform:scale(1.35);
+  animation:introTitle .26s cubic-bezier(.1,.9,.2,1) 2.46s forwards;
 }
-@keyframes introFill{to{opacity:1}}
-@keyframes introTitle{to{opacity:1;transform:none}}
-.intro.is-short .intro__art{display:none}
-.intro.is-short .intro__title{animation-delay:120ms}
-.intro.is-short .intro__rule{animation-delay:240ms}
+@keyframes introTitle{0%{opacity:0;transform:scale(1.35)}40%{opacity:1}100%{opacity:1;transform:scale(1)}}
+.intro.is-short .intro__gl{animation-duration:.9s}
+.intro.is-short .intro__fig{animation-delay:.15s}
+.intro.is-short .intro__eyeBloom{animation-delay:.4s}
+.intro.is-short .intro__eye{animation-delay:.45s}
+.intro.is-short .intro__eyeCore{animation-delay:.55s}
+.intro.is-short .intro__wave,.intro.is-short .intro__flash{display:none}
+.intro.is-short .intro__title{animation-delay:.6s}
+.intro.is-short .intro__rule{animation-delay:.68s}
 @media (prefers-reduced-motion:reduce){
-  .intro__art .frm,.intro__art .glow,.intro__title,.intro__rule{
-    animation-duration:1ms !important;animation-delay:0ms !important;
+  .intro__gl{display:none}
+  .intro__fig,.intro__eye,.intro__eyeBloom,.intro__eyeCore,.intro__title,.intro__rule,.intro__field{
+    animation-duration:1ms !important;animation-delay:0ms !important;opacity:1;transform:none;
   }
+  .intro__wave,.intro__flash{display:none}
 }
 .foot[hidden]{display:none}
 
