@@ -22,12 +22,12 @@
   <div class="intro__stage">
     <svg id="introShape" class="intro__art" viewBox="0 0 360 480" role="img" aria-label="إشارة">
       <defs>
-        <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B070E"/><stop offset=".55" stop-color="#130A12"/><stop offset="1" stop-color="#1E0B14"/></linearGradient>
+        <radialGradient id="gHair" cx=".26" cy=".16" r=".95"><stop offset="0" stop-color="#3A1A22"/><stop offset=".3" stop-color="#1E0D14"/><stop offset=".62" stop-color="#100810"/><stop offset="1" stop-color="#080409"/></radialGradient>
         <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD3B4"/><stop offset=".22" stop-color="#FF9A5C"/><stop offset=".6" stop-color="#E23A2F"/><stop offset="1" stop-color="#E23A2F" stop-opacity="0"/></linearGradient>
         <linearGradient id="gRimDim" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FF7A4A" stop-opacity=".45"/><stop offset=".5" stop-color="#8A2A22" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
         <linearGradient id="gMaskGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#fff" stop-opacity=".4"/><stop offset=".66" stop-color="#000"/></linearGradient>
         <linearGradient id="gMaskR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".3" stop-color="#000"/></linearGradient>
-        <linearGradient id="gFace" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#241118"/><stop offset=".38" stop-color="#140B10"/><stop offset="1" stop-color="#080509"/></linearGradient>
+        <linearGradient id="gFace" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30161F"/><stop offset=".38" stop-color="#140B10"/><stop offset="1" stop-color="#080509"/></linearGradient>
         <linearGradient id="gHorn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#180A10"/><stop offset=".45" stop-color="#5A1216"/><stop offset="1" stop-color="#FF8A56"/></linearGradient>
         <radialGradient id="gEye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6EC"/><stop offset=".26" stop-color="#FFB07A"/><stop offset=".58" stop-color="#E23A2F"/><stop offset="1" stop-color="#E23A2F" stop-opacity="0"/></radialGradient>
         <radialGradient id="gEyeBloom" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF8A56" stop-opacity=".6"/><stop offset=".45" stop-color="#E23A2F" stop-opacity=".2"/><stop offset="1" stop-color="#E23A2F" stop-opacity="0"/></radialGradient>
@@ -35,11 +35,12 @@
         <radialGradient id="gField" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#3E1018" stop-opacity=".95"/><stop offset=".5" stop-color="#1A0A12" stop-opacity=".85"/><stop offset="1" stop-color="#050409" stop-opacity="0"/></radialGradient>
         <mask id="mRim"><rect x="0" y="0" width="360" height="480" fill="url(#gMaskGrad)"/></mask>
         <mask id="mRimR"><rect x="0" y="0" width="360" height="480" fill="url(#gMaskR)"/></mask>
-        <filter id="fGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="fGlow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
       </defs>
       <g class="intro__fig">
         <ellipse class="intro__field" cx="180" cy="212" rx="170" ry="200" fill="url(#gField)"/>
-        <ellipse cx="180" cy="420" rx="122" ry="40" fill="url(#gChest)" opacity=".55"/>
+        <ellipse cx="168" cy="190" rx="112" ry="128" fill="url(#gHalo)"/>
+        <ellipse cx="180" cy="424" rx="130" ry="34" fill="url(#gChest)" opacity=".38"/>
         <path d="M146 108 C130 78 126 48 140 24 C149 52 155 82 159 112 Z" fill="url(#gHorn)"/>
         <path d="M214 108 C230 78 234 48 220 24 C211 52 205 82 201 112 Z" fill="url(#gHorn)"/>
         <path d="M180 52 C134 52 102 92 98 150 C94 206 98 272 102 328 C104 354 98 382 90 404 C102 396 116 386 126 372 C132 350 130 330 132 310 C136 262 138 210 142 174 C152 152 164 142 180 142 C196 142 208 152 218 174 C222 210 224 262 228 310 C230 330 228 350 234 372 C244 386 258 396 270 404 C262 382 256 354 258 328 C262 272 266 206 262 150 C258 92 226 52 180 52 Z" fill="url(#gHair)"/>
@@ -48,19 +49,19 @@
         <path d="M126 154 C120 200 118 246 122 288 C124 312 120 332 112 350 L136 338 C140 312 138 288 140 266 C142 226 140 190 142 158 Z" fill="#0A060C"/>
         <path d="M234 154 C240 200 242 246 238 288 C236 312 240 332 248 350 L224 338 C220 312 222 288 220 266 C218 226 220 190 218 158 Z" fill="#0A060C"/>
         <path d="M154 324 C122 334 90 358 78 392 C108 410 144 420 180 420 C216 420 252 410 282 392 C270 358 238 334 206 324 C200 352 192 364 180 364 C168 364 160 352 154 324 Z" fill="#08050A"/>
-        <g filter="url(#fGlow)" opacity=".8">
-          <path d="M180 52 C134 52 102 92 98 150 C94 206 98 272 102 328 C104 354 98 382 90 404" fill="none" stroke="url(#gRim)" stroke-width="6"/>
-          <path d="M78 392 C90 356 122 332 154 322" fill="none" stroke="url(#gRim)" stroke-width="4.6"/>
+        <g filter="url(#fGlow)" opacity=".95">
+          <path d="M180 52 C134 52 102 92 98 150 C94 206 98 272 102 328 C104 354 98 382 90 404" fill="none" stroke="url(#gRim)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M78 392 C90 356 122 332 154 322" fill="none" stroke="url(#gRim)" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <path d="M180 52 C134 52 102 92 98 150 C94 206 98 272 102 328 C104 354 98 382 90 404" fill="none" stroke="url(#gRim)" stroke-width="1.7" stroke-linecap="round"/>
-        <path d="M78 392 C90 356 122 332 154 322" fill="none" stroke="url(#gRim)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M180 52 C134 52 102 92 98 150 C94 206 98 272 102 328 C104 354 98 382 90 404" fill="none" stroke="url(#gRim)" stroke-width="0.9" stroke-linecap="round"/>
+        <path d="M78 392 C90 356 122 332 154 322" fill="none" stroke="url(#gRim)" stroke-width="0.8" stroke-linecap="round"/>
         <path d="M180 52 C226 52 258 92 262 150 C266 206 262 272 258 328 C256 354 262 382 270 404" fill="none" stroke="url(#gRimDim)" stroke-width="1.7" opacity=".8"/>
-        <ellipse cx="152" cy="242" rx="22" ry="13" fill="url(#gEyeBloom)" opacity=".5" class="intro__eyeBloom"/>
-        <ellipse cx="208" cy="242" rx="22" ry="13" fill="url(#gEyeBloom)" opacity=".5" class="intro__eyeBloom"/>
-        <ellipse cx="152" cy="226" rx="10" ry="7" fill="url(#gEye)" class="intro__eye"/>
-        <ellipse cx="208" cy="226" rx="10" ry="7" fill="url(#gEye)" class="intro__eye"/>
-        <ellipse cx="152" cy="226" rx="3.1" ry="2.7" fill="#FFFAF4" class="intro__eyeCore"/>
-        <ellipse cx="208" cy="226" rx="3.1" ry="2.7" fill="#FFFAF4" class="intro__eyeCore"/>
+        <ellipse cx="152" cy="242" rx="27" ry="17" fill="url(#gEyeBloom)" opacity=".65" class="intro__eyeBloom"/>
+        <ellipse cx="208" cy="242" rx="27" ry="17" fill="url(#gEyeBloom)" opacity=".65" class="intro__eyeBloom"/>
+        <ellipse cx="152" cy="226" rx="11.5" ry="8" fill="url(#gEye)" class="intro__eye"/>
+        <ellipse cx="208" cy="226" rx="11.5" ry="8" fill="url(#gEye)" class="intro__eye"/>
+        <ellipse cx="152" cy="226" rx="3.6" ry="3" fill="#FFFAF4" class="intro__eyeCore"/>
+        <ellipse cx="208" cy="226" rx="3.6" ry="3" fill="#FFFAF4" class="intro__eyeCore"/>
       </g>
     </svg>
     <span class="intro__rule"></span>
