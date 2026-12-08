@@ -126,12 +126,14 @@ jobs:
             adb install -r ishara-debug.apk
             adb shell pm grant com.atemmokhtar2.ishara android.permission.READ_MEDIA_AUDIO || true
             adb logcat -c
+            adb shell pm clear com.atemmokhtar2.ishara || true
+            adb shell pm grant com.atemmokhtar2.ishara android.permission.READ_MEDIA_AUDIO || true
             adb shell am start -n com.atemmokhtar2.ishara/.MainActivity --ez autotest true
             sleep 4
             sleep 0.2; adb exec-out screencap -p > shot-intro-1.png || true
-            sleep 0.3; adb exec-out screencap -p > shot-intro-2.png || true
-            sleep 0.4; adb exec-out screencap -p > shot-intro-3.png || true
-            sleep 0.5; adb exec-out screencap -p > shot-intro-4.png || true
+            sleep 0.5; adb exec-out screencap -p > shot-intro-2.png || true
+            sleep 0.5; adb exec-out screencap -p > shot-intro-3.png || true
+            sleep 0.6; adb exec-out screencap -p > shot-intro-4.png || true
             sleep 0.6; adb exec-out screencap -p > shot-intro-5.png || true
             sleep 0.8; adb exec-out screencap -p > shot-intro-6.png || true
             sleep 1.0; adb exec-out screencap -p > shot-intro-7.png || true
